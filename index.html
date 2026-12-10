@@ -25,6 +25,8 @@ a{color:inherit}a.btn{display:inline-flex;align-items:center;min-height:44px;pad
 <section><h2>Hoy espera por vos</h2><div class="card hoy" id="hoy"></div></section>
 <section><h2>Apps</h2><div class="grid" id="apps"></div></section>
 <section><h2>Negocios</h2><div class="grid" id="neg"></div></section>
+<section><h2>Oportunidades e ideas</h2><div class="grid" id="opo"></div></section>
+<section><h2>Todos los hilos abiertos</h2><div class="card" id="hil"></div></section>
 <section><h2>Accesos</h2><div class="card" id="acc"></div></section>
 <section><h2>Skills</h2><div class="card" id="sk"></div></section>
 </main>
@@ -45,6 +47,8 @@ fetch('estado.json?'+Date.now()).then(r=>r.json()).then(d=>{
  document.getElementById('hoy').innerHTML=d.hoy.length?d.hoy.map(x=>`<a href="${e(x.link)}" target="_blank" rel="noopener"><span class="dot ${e(x.nivel)}"></span>${e(x.texto)}</a>`).join(''):'<div class="row">Nada pendiente 🎉</div>';
  document.getElementById('apps').innerHTML=d.apps.map(tarjeta).join('');
  document.getElementById('neg').innerHTML=d.negocios.map(tarjeta).join('');
+ document.getElementById('opo').innerHTML=(d.oportunidades||[]).map(x=>`<div class="card"><div class="t">${e(x.nombre)}</div><div>${e(x.detalle)}</div>${quieto(x.ultimo)}<a class="btn" href="${e(x.link)}" target="_blank" rel="noopener">Abrir</a></div>`).join('');
+ document.getElementById('hil').innerHTML=(d.hilos_abiertos||[]).map(([n,id])=>`<a class="btn" href="${H+e(id)}" target="_blank" rel="noopener">💬 ${e(n)}</a>`).join('');
  document.getElementById('acc').innerHTML=d.accesos.map(([n,u])=>`<a class="btn" href="${e(u)}" target="_blank" rel="noopener">${e(n)}</a>`).join('');
  document.getElementById('sk').innerHTML=d.skills.map(([g,l])=>`<div class="row"><span class="t">${e(g)}:</span><span class="small">${e(l)}</span></div>`).join('');
 }).catch(()=>document.getElementById('sub').textContent='No se pudo leer el estado. Probá recargar.');

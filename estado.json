@@ -1,41 +1,312 @@
 {
-  "actualizado": "2026-12-10T13:30:00-03:00",
-  "frase": "NOA Equipa prueba todo; el Constructor es el producto.",
-  "hoy": [
-    {"texto": "Cerrar el prepedido de NOA Equipa con Sebastián", "link": "https://claude.ai/artifact/Xi3ih1xG5DVV9rTdpWzYmb", "nivel": "rojo"},
-    {"texto": "Fenix: confirmar si sus precios incluyen IVA", "link": "https://claude.ai/code/project/chan_01Kb2UDiFJqUoV8iVyqarUJW?thread=cmsg_01Kb2UDiFJqUoV8iVyqarUJWBMmWrGvLcQydyRjc2437XE", "nivel": "amarillo"},
-    {"texto": "Pagar Supabase Pro para revivir el ERP", "link": "https://supabase.com/dashboard/org/_/billing", "nivel": "amarillo"},
-    {"texto": "Pasar el email de Sebastián para invitarlo al Constructor", "link": "https://claude.ai/code/project/chan_01Kb2UDiFJqUoV8iVyqarUJW", "nivel": "amarillo"}
+ "actualizado": "2026-12-10T14:15:00-03:00",
+ "frase": "NOA Equipa prueba todo; el Constructor es el producto.",
+ "hoy": [
+  {
+   "texto": "Cerrar el prepedido de NOA Equipa con Sebastián",
+   "link": "https://claude.ai/artifact/Xi3ih1xG5DVV9rTdpWzYmb",
+   "nivel": "rojo"
+  },
+  {
+   "texto": "Fenix: confirmar si sus precios incluyen IVA",
+   "link": "https://claude.ai/code/project/chan_01Kb2UDiFJqUoV8iVyqarUJW?thread=cmsg_01Kb2UDiFJqUoV8iVyqarUJWBMmWrGvLcQydyRjc2437XE",
+   "nivel": "amarillo"
+  },
+  {
+   "texto": "Pagar Supabase Pro para revivir el ERP",
+   "link": "https://supabase.com/dashboard/org/_/billing",
+   "nivel": "amarillo"
+  },
+  {
+   "texto": "Pasar el email de Sebastián para invitarlo al Constructor",
+   "link": "https://claude.ai/code/project/chan_01Kb2UDiFJqUoV8iVyqarUJW",
+   "nivel": "amarillo"
+  }
+ ],
+ "apps": [
+  {
+   "nombre": "Control Constructor",
+   "estado": "verde",
+   "detalle": "Revisión diaria y copia nocturna al día",
+   "ultimo": "2026-12-08",
+   "link": "https://universopiscinas.com.ar/constructor/"
+  },
+  {
+   "nombre": "CRM vendedor",
+   "estado": "verde",
+   "detalle": "Envío masivo publicado; base sin revisar (otra cuenta)",
+   "ultimo": "2026-12-03",
+   "link": "https://crm-vendedor-chi.vercel.app"
+  },
+  {
+   "nombre": "Inmex 360",
+   "estado": "amarillo",
+   "detalle": "Captura con el celular por confirmar",
+   "ultimo": "2026-12-04",
+   "link": "https://mirkinv.github.io/inmex/"
+  },
+  {
+   "nombre": "ERP Obras",
+   "estado": "rojo",
+   "detalle": "Base pausada: se pierde el 28/02/2027 si no se copia",
+   "ultimo": "2026-11-30",
+   "vence": "2027-02-28",
+   "link": "https://supabase.com/dashboard/project/pmopjcfllixkjfjyjtmn"
+  }
+ ],
+ "negocios": [
+  {
+   "nombre": "NOA Equipa",
+   "estado": "amarillo",
+   "detalle": "EPP y ropa de trabajo. Prepedido en armado",
+   "ultimo": "2026-12-08",
+   "hilos": [
+    [
+     "Lanzar la marca",
+     "cmsg_01Kb2UDiFJqUoV8iVyqarUJWBMmWrGvLcQydyRjc2437XE"
+    ],
+    [
+     "Pedidos y stock",
+     "cmsg_01Kb2UDiFJqUoV8iVyqarUJWWCbtixVFSf5STTVZ2q7Cjz"
+    ],
+    [
+     "Vendedor IA de WhatsApp",
+     "cmsg_01Kb2UDiFJqUoV8iVyqarUJWMgqZi7iES5JrBaJAnoJ572"
+    ],
+    [
+     "Dominio propio",
+     "cmsg_01Kb2UDiFJqUoV8iVyqarUJWXrsrktvDkkrLTZWSJyfy1L"
+    ]
+   ],
+   "accesos": [
+    [
+     "Listas de proveedores",
+     "https://claude.ai/artifact/E3jeYyNi3Ayh7oW4SvaC3i#listas"
+    ],
+    [
+     "Prepedido",
+     "https://claude.ai/artifact/Xi3ih1xG5DVV9rTdpWzYmb"
+    ],
+    [
+     "Catálogo",
+     "https://claude.ai/artifact/7H6SkJJWVrXKwswNpJDcHX"
+    ],
+    [
+     "Qué se consume y campañas",
+     "https://claude.ai/artifact/CSoUETc87LtbYeCX8VafN9"
+    ],
+    [
+     "Canal de ventas por WhatsApp",
+     "https://claude.ai/artifact/GcXJdWinbqHMmE5EFh5H5M"
+    ],
+    [
+     "Marca",
+     "https://claude.ai/artifact/5q14QFrWtEVrQwvhuhBaum"
+    ]
+   ]
+  },
+  {
+   "nombre": "Piletas",
+   "estado": "amarillo",
+   "detalle": "Venta diaria por WhatsApp y mail",
+   "ultimo": "2026-12-08",
+   "hilos": [
+    [
+     "Vender piletas cada día",
+     "cmsg_01Kb2UDiFJqUoV8iVyqarUJWSfbnXvKdSgp9G1NcUDRRVN"
+    ]
+   ],
+   "accesos": [
+    [
+     "Tanda diaria en el CRM",
+     "https://crm-vendedor-chi.vercel.app/#/reenvio"
+    ],
+    [
+     "Canal de ventas por WhatsApp",
+     "https://claude.ai/artifact/GcXJdWinbqHMmE5EFh5H5M"
+    ]
+   ]
+  },
+  {
+   "nombre": "KAMPUS · Agro Pulso",
+   "estado": "amarillo",
+   "detalle": "Reconversión de sembradoras y service agro (Agro Pulso)",
+   "ultimo": "2026-12-08",
+   "hilos": [
+    [
+     "Lanzar Agro Pulso",
+     "cmsg_01Kb2UDiFJqUoV8iVyqarUJWYZmeN9Kh2Rskg48GkgvSSi"
+    ]
+   ],
+   "accesos": [
+    [
+     "Reconversión de sembradoras",
+     "https://claude.ai/artifact/9kQCdSqdwvX7fTVkoM9Me4"
+    ],
+    [
+     "Análisis app agro",
+     "https://claude.ai/artifact/CDVYotrM3mGMeffFXtwQSR"
+    ],
+    [
+     "Guía",
+     "https://claude.ai/artifact/77gBhomM2PfCi9Ay9Hm5rj"
+    ],
+    [
+     "Proveedores y competencia",
+     "https://claude.ai/artifact/6Ub1UYoLHpY1rQ1CfctvP7"
+    ]
+   ]
+  },
+  {
+   "nombre": "Cosechadora CP770",
+   "estado": "amarillo",
+   "detalle": "Venta como intermediario",
+   "ultimo": "2026-12-03",
+   "hilos": [],
+   "accesos": [
+    [
+     "Ficha",
+     "https://claude.ai/artifact/Xu8C9qB3jCTsXTWV7BHtZg"
+    ],
+    [
+     "Informe y contactos",
+     "https://claude.ai/artifact/FunLcFHnAsxczGh5kfYCqc"
+    ]
+   ]
+  }
+ ],
+ "accesos": [
+  [
+   "Mapa del ecosistema",
+   "https://claude.ai/artifact/5gj8DcVHsWvdsUUZEUGMLt"
   ],
-  "apps": [
-    {"nombre": "Control Constructor", "estado": "verde", "detalle": "Revisión diaria y copia nocturna al día", "ultimo": "2026-12-08", "link": "https://universopiscinas.com.ar/constructor/"},
-    {"nombre": "CRM vendedor", "estado": "verde", "detalle": "Envío masivo publicado; base sin revisar (otra cuenta)", "ultimo": "2026-12-03", "link": "https://crm-vendedor-chi.vercel.app"},
-    {"nombre": "Inmex 360", "estado": "amarillo", "detalle": "Captura con el celular por confirmar", "ultimo": "2026-12-04", "link": "https://mirkinv.github.io/inmex/"},
-    {"nombre": "ERP Obras", "estado": "rojo", "detalle": "Base pausada: se pierde el 28/02/2027 si no se copia", "ultimo": "2026-11-30", "vence": "2027-02-28", "link": "https://supabase.com/dashboard/project/pmopjcfllixkjfjyjtmn"}
+  [
+   "Auditoría 02/12",
+   "https://claude.ai/artifact/25c8xMFdtsjMRJ4pPRLZJw"
   ],
-  "negocios": [
-    {"nombre": "NOA Equipa", "estado": "amarillo", "detalle": "EPP y ropa de trabajo. Prepedido en armado", "ultimo": "2026-12-08",
-     "hilos": [["Lanzar la marca", "cmsg_01Kb2UDiFJqUoV8iVyqarUJWBMmWrGvLcQydyRjc2437XE"], ["Vendedor IA de WhatsApp", "cmsg_01Kb2UDiFJqUoV8iVyqarUJWMgqZi7iES5JrBaJAnoJ572"], ["Dominio propio", "cmsg_01Kb2UDiFJqUoV8iVyqarUJWXrsrktvDkkrLTZWSJyfy1L"]],
-     "accesos": [["Listas de proveedores", "https://claude.ai/artifact/E3jeYyNi3Ayh7oW4SvaC3i#listas"], ["Prepedido", "https://claude.ai/artifact/Xi3ih1xG5DVV9rTdpWzYmb"], ["Catálogo", "https://claude.ai/artifact/7H6SkJJWVrXKwswNpJDcHX"]]},
-    {"nombre": "Piletas", "estado": "amarillo", "detalle": "Venta diaria por WhatsApp y mail", "ultimo": "2026-12-08",
-     "hilos": [["Vender piletas cada día", "cmsg_01Kb2UDiFJqUoV8iVyqarUJWSfbnXvKdSgp9G1NcUDRRVN"]],
-     "accesos": [["Tanda diaria en el CRM", "https://crm-vendedor-chi.vercel.app/#/reenvio"]]},
-    {"nombre": "KAMPUS", "estado": "amarillo", "detalle": "Reconversión de sembradoras + app de service agro", "ultimo": "2026-12-08",
-     "hilos": [["Vender reconversión con KAMPUS", "cmsg_01Kb2UDiFJqUoV8iVyqarUJWYZmeN9Kh2Rskg48GkgvSSi"]],
-     "accesos": [["Análisis app agro", "https://claude.ai/artifact/CDVYotrM3mGMeffFXtwQSR"], ["Guía", "https://claude.ai/artifact/77gBhomM2PfCi9Ay9Hm5rj"]]}
+  [
+   "Portada universopiscinas",
+   "https://claude.ai/artifact/PKnwKxmwnwTHqa2XTc7s7g"
   ],
-  "accesos": [
-    ["Mapa del ecosistema", "https://claude.ai/artifact/5gj8DcVHsWvdsUUZEUGMLt"],
-    ["Proyecto en Claude", "https://claude.ai/code/project/chan_01Kb2UDiFJqUoV8iVyqarUJW"],
-    ["Supabase Constructor", "https://supabase.com/dashboard/project/tgyleckvjeqpndhhjksq"],
-    ["Supabase CRM", "https://supabase.com/dashboard/project/fvorhbgaatgbxlanyavo"],
-    ["Vercel CRM", "https://vercel.com/mirkinv-7274s-projects/crm-vendedor"],
-    ["GitHub", "https://github.com/mirkinv"]
+  [
+   "Proyecto en Claude",
+   "https://claude.ai/code/project/chan_01Kb2UDiFJqUoV8iVyqarUJW"
   ],
-  "skills": [
-    ["Programar", "programador-supremo, arquitectura, desarrollo, supabase-seguridad, publicación, continuidad"],
-    ["Controlar", "auditoría, qa-pruebas, devops, datos-personales, saas-multiempresa"],
-    ["Vender", "crm-vendedor, ventas-alto-valor, inicio-empresa, precios, producto-ux"],
-    ["Otras", "diseño-ia-gratis, perito-campo"]
+  [
+   "Supabase Constructor",
+   "https://supabase.com/dashboard/project/tgyleckvjeqpndhhjksq"
+  ],
+  [
+   "Supabase CRM",
+   "https://supabase.com/dashboard/project/fvorhbgaatgbxlanyavo"
+  ],
+  [
+   "Vercel CRM",
+   "https://vercel.com/mirkinv-7274s-projects/crm-vendedor"
+  ],
+  [
+   "GitHub",
+   "https://github.com/mirkinv"
   ]
+ ],
+ "skills": [
+  [
+   "Programar",
+   "programador-supremo, arquitectura, desarrollo, supabase-seguridad, publicación, continuidad"
+  ],
+  [
+   "Controlar",
+   "auditoría, qa-pruebas, devops, datos-personales, saas-multiempresa"
+  ],
+  [
+   "Vender",
+   "crm-vendedor, ventas-alto-valor, inicio-empresa, precios, producto-ux"
+  ],
+  [
+   "Otras",
+   "diseño-ia-gratis, perito-campo"
+  ]
+ ],
+ "oportunidades": [
+  {
+   "nombre": "Oportunidades de Europa",
+   "detalle": "Nichos para vender afuera",
+   "link": "https://claude.ai/artifact/VRMEF1E3tg9G9aLzr7g9ZZ",
+   "ultimo": "2026-12-10"
+  },
+  {
+   "nombre": "Propuesta al socio (plan B)",
+   "detalle": "Cómo arrancar juntos",
+   "link": "https://claude.ai/artifact/Y2yJoMhLv5ZPGuWrWsm32L",
+   "ultimo": "2026-12-07"
+  },
+  {
+   "nombre": "Vendedor IA de WhatsApp",
+   "detalle": "Servicio para vender a otras empresas",
+   "link": "https://claude.ai/artifact/DuuVaAiSAnp2Eo2vWADbNB",
+   "ultimo": "2026-12-08"
+  },
+  {
+   "nombre": "Inmex 360 como servicio",
+   "detalle": "Recorridos 360 y 3D de máquinas",
+   "link": "https://claude.ai/artifact/NWS2zuUyodJS6EVVVxaAwt",
+   "ultimo": "2026-12-04"
+  },
+  {
+   "nombre": "CRM para equipos",
+   "detalle": "Venderlo a otras empresas",
+   "link": "https://claude.ai/code/project/chan_01Kb2UDiFJqUoV8iVyqarUJW?thread=cmsg_01Kb2UDiFJqUoV8iVyqarUJW2TQ1NVop34aaJiiFYPgMte",
+   "ultimo": "2026-12-08"
+  }
+ ],
+ "hilos_abiertos": [
+  [
+   "Vender piletas cada día",
+   "cmsg_01Kb2UDiFJqUoV8iVyqarUJWSfbnXvKdSgp9G1NcUDRRVN"
+  ],
+  [
+   "Lanzar la marca de la distribuidora EPP",
+   "cmsg_01Kb2UDiFJqUoV8iVyqarUJWBMmWrGvLcQydyRjc2437XE"
+  ],
+  [
+   "Manejar pedidos y stock de NOA Equipa",
+   "cmsg_01Kb2UDiFJqUoV8iVyqarUJWWCbtixVFSf5STTVZ2q7Cjz"
+  ],
+  [
+   "Lanzar Agro Pulso, service de sembradoras",
+   "cmsg_01Kb2UDiFJqUoV8iVyqarUJWYZmeN9Kh2Rskg48GkgvSSi"
+  ],
+  [
+   "Llevar los cuatro negocios en Constructor",
+   "cmsg_01Kb2UDiFJqUoV8iVyqarUJWY9yygbZkLX42GznyJZAfUV"
+  ],
+  [
+   "Armar el Vendedor IA para WhatsApp",
+   "cmsg_01Kb2UDiFJqUoV8iVyqarUJWMgqZi7iES5JrBaJAnoJ572"
+  ],
+  [
+   "Pasar lo mejor del ERP al Constructor",
+   "cmsg_01Kb2UDiFJqUoV8iVyqarUJWXCJtkJMKPeGcoyTKbTEw3G"
+  ],
+  [
+   "Convertir el CRM en producto para equipos",
+   "cmsg_01Kb2UDiFJqUoV8iVyqarUJW2TQ1NVop34aaJiiFYPgMte"
+  ],
+  [
+   "Crear app de tour virtual para Inmex",
+   "cmsg_01Kb2UDiFJqUoV8iVyqarUJWDBzp9qugPXY6XLacUeA2jW"
+  ],
+  [
+   "Buscar dominio propio",
+   "cmsg_01Kb2UDiFJqUoV8iVyqarUJWXrsrktvDkkrLTZWSJyfy1L"
+  ],
+  [
+   "Dejar la app lista para vender (informe diario)",
+   "cmsg_01Kb2UDiFJqUoV8iVyqarUJWVLT3EM5ysRzusf6ty9VUZb"
+  ],
+  [
+   "Armar mapa mental del ecosistema",
+   "cmsg_01Kb2UDiFJqUoV8iVyqarUJW7J9B35WYX4TPHv1s8Mhrs2"
+  ]
+ ]
 }

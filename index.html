@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#1f2a24">
+<title>Centro de mando</title>
+<link rel="manifest" href="manifest.json">
+<style>
+:root{--bg:#f4f1ea;--card:#fff;--ink:#1f2a24;--muted:#66706a;--line:#ddd8cc;--verde:#2f8f4e;--amarillo:#d39a10;--rojo:#c3402c;--acc:#1f2a24}
+@media (prefers-color-scheme:dark){:root{--bg:#141a17;--card:#1e2622;--ink:#eef0ea;--muted:#9aa59e;--line:#2e3833;--acc:#eef0ea}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-right));padding-block:20px 40px}
+main{max-width:980px;margin:0 auto;display:grid;gap:22px}
+h1{margin:0;font-size:28px}h2{margin:0 0 10px;font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.sub{color:var(--muted);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;vertical-align:middle}
+.verde{background:var(--verde)}.amarillo{background:var(--amarillo)}.rojo{background:var(--rojo)}
+.row{display:flex;align-items:center;gap:8px;min-height:44px}
+a{color:inherit}a.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;text-decoration:none;background:var(--card);margin:4px 6px 0 0}
+.hoy a{display:flex;align-items:center;min-height:48px;text-decoration:none;border-bottom:1px solid var(--line)}.hoy a:last-child{border:0}
+.quieto{font-size:13px;color:var(--rojo);font-weight:600}
+.t{font-weight:700}.small{font-size:14px;color:var(--muted)}
+</style></head><body><main>
+<header><h1>Centro de mando</h1><div class="sub" id="sub">Cargando…</div></header>
+<section><h2>Hoy espera por vos</h2><div class="card hoy" id="hoy"></div></section>
+<section><h2>Apps</h2><div class="grid" id="apps"></div></section>
+<section><h2>Negocios</h2><div class="grid" id="neg"></div></section>
+<section><h2>Accesos</h2><div class="card" id="acc"></div></section>
+<section><h2>Skills</h2><div class="card" id="sk"></div></section>
+</main>
+<script>
+const H='https://claude.ai/code/project/chan_01Kb2UDiFJqUoV8iVyqarUJW?thread=';
+const e=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const dias=f=>Math.floor((Date.now()-new Date(f+'T12:00:00-03:00'))/864e5);
+function quieto(f){const d=dias(f);return d>3?`<div class="quieto">Sin movimiento hace ${d} días</div>`:`<div class="small">Último movimiento: hace ${d} día${d==1?'':'s'}</div>`}
+function tarjeta(x){let h=`<div class="card"><div class="row"><span class="dot ${e(x.estado)}"></span><span class="t">${e(x.nombre)}</span></div><div>${e(x.detalle)}</div>${quieto(x.ultimo)}`;
+ if(x.vence){const r=Math.ceil((new Date(x.vence)-Date.now())/864e5);h+=`<div class="quieto">Quedan ${r} días</div>`}
+ if(x.link)h+=`<a class="btn" href="${e(x.link)}" target="_blank" rel="noopener">Abrir</a>`;
+ (x.hilos||[]).forEach(([n,id])=>h+=`<a class="btn" href="${H+e(id)}" target="_blank" rel="noopener">💬 ${e(n)}</a>`);
+ (x.accesos||[]).forEach(([n,u])=>h+=`<a class="btn" href="${e(u)}" target="_blank" rel="noopener">${e(n)}</a>`);
+ return h+'</div>'}
+fetch('estado.json?'+Date.now()).then(r=>r.json()).then(d=>{
+ const f=new Date(d.actualizado);
+ document.getElementById('sub').textContent=`${d.frase} · Actualizado ${f.toLocaleDateString('es-AR')} ${f.toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'})}`+(dias(d.actualizado.slice(0,10))>1?' · ⚠️ el informe diario no corrió':'');
+ document.getElementById('hoy').innerHTML=d.hoy.length?d.hoy.map(x=>`<a href="${e(x.link)}" target="_blank" rel="noopener"><span class="dot ${e(x.nivel)}"></span>${e(x.texto)}</a>`).join(''):'<div class="row">Nada pendiente 🎉</div>';
+ document.getElementById('apps').innerHTML=d.apps.map(tarjeta).join('');
+ document.getElementById('neg').innerHTML=d.negocios.map(tarjeta).join('');
+ document.getElementById('acc').innerHTML=d.accesos.map(([n,u])=>`<a class="btn" href="${e(u)}" target="_blank" rel="noopener">${e(n)}</a>`).join('');
+ document.getElementById('sk').innerHTML=d.skills.map(([g,l])=>`<div class="row"><span class="t">${e(g)}:</span><span class="small">${e(l)}</span></div>`).join('');
+}).catch(()=>document.getElementById('sub').textContent='No se pudo leer el estado. Probá recargar.');
+</script></body></html>

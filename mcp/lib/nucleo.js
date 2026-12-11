@@ -255,16 +255,20 @@ export const HERRAMIENTAS = [
     async run({ pregunta }) {
       const key = process.env.GEMINI_API_KEY;
       if (!key) return 'Gemini no está conectado: falta la variable GEMINI_API_KEY en Vercel.';
-      const modelo = process.env.GEMINI_MODELO || 'gemini-2.5-flash';
-      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modelo}:generateContent`, {
-        method: 'POST',
-        headers: { 'content-type': 'application/json', 'x-goog-api-key': key },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: 'Respondé en castellano rioplatense, corto y concreto.' }] },
-          contents: [{ role: 'user', parts: [{ text: pregunta }] }]
-        })
-      });
-      const j = await r.json().catch(() => ({}));
+      const modelos = [process.env.GEMINI_MODELO, 'gemini-flash-latest', 'gemini-flash-lite-latest'].filter(Boolean);
+      let r, j = {}, modelo;
+      for (modelo of modelos) {
+        r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modelo}:generateContent`, {
+          method: 'POST',
+          headers: { 'content-type': 'application/json', 'x-goog-api-key': key },
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: 'Respondé en castellano rioplatense, corto y concreto.' }] },
+            contents: [{ role: 'user', parts: [{ text: pregunta }] }]
+          })
+        });
+        j = await r.json().catch(() => ({}));
+        if (r.ok || ![404, 429, 500, 503].includes(r.status)) break;
+      }
       if (!r.ok) return `Gemini respondió con error (${r.status}): ${j?.error?.message || 'sin detalle'}`;
       const t = (j.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('').trim();
       return t ? `Gemini (${modelo}) dice:\n${t}` : 'Gemini no devolvió texto.';

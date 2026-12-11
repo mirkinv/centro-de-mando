@@ -2,7 +2,7 @@
 // POST /<CLAVE>/chat  { mensajes: [{ rol: 'yo'|'asistente', texto }] }  →  { texto, herramientas }
 import { HERRAMIENTAS, claveOk, leerCuerpo, cors } from '../lib/nucleo.js';
 
-const MODELOS = [process.env.GEMINI_MODELO, 'gemini-flash-latest', 'gemini-2.5-flash'].filter(Boolean);
+const MODELOS = [process.env.GEMINI_MODELO, 'gemini-flash-latest', 'gemini-flash-lite-latest', 'gemini-3.5-flash-lite'].filter(Boolean);
 const MAX_VUELTAS = 5;
 
 // Gemini no necesita "consultar_gemini" (ya es Gemini)
@@ -46,7 +46,7 @@ async function llamarGemini(contents) {
     const j = await r.json().catch(() => ({}));
     if (r.ok) return j;
     ultimoError = `${r.status}: ${j?.error?.message || 'sin detalle'}`;
-    if (r.status !== 404) break; // solo prueba otro modelo si este no existe
+    if (![404, 429, 500, 503].includes(r.status)) break; // prueba otro modelo si este no existe o está saturado
   }
   throw new Error(`Gemini respondió con error (${ultimoError})`);
 }
@@ -69,13 +69,13 @@ export async function conversar(mensajes) {
     contents.push({ role: 'model', parts: partes });
     const respuestas = [];
     for (const p of llamadas) {
-      const { name, args } = p.functionCall;
+      const { name, args, id } = p.functionCall;
       const h = USABLES.find(t => t.name === name);
       let salida;
       try { salida = h ? await h.run(args || {}) : `No existe la herramienta ${name}`; }
       catch (e) { salida = `No pude: ${e.message}`; }
       usadas.push(name);
-      respuestas.push({ functionResponse: { name, response: { resultado: salida } } });
+      respuestas.push({ functionResponse: { ...(id ? { id } : {}), name, response: { resultado: salida } } });
     }
     contents.push({ role: 'user', parts: respuestas });
   }

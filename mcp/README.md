@@ -2,11 +2,13 @@
 
 Asistente de Victor: desde cualquier chat de Claude (también en el teléfono) consulta el Centro de mando.
 
-Herramientas: `estado_general`, `pendientes_hoy`, `ver_app_o_negocio`, `hilos_y_accesos`, `buscar_contacto`, `link_whatsapp` (mensaje ya cargado, Victor toca Enviar) y `consultar_gemini` (segunda opinión de otra IA).
+Herramientas: `estado_general`, `pendientes_hoy`, `ver_app_o_negocio`, `hilos_y_accesos`, `buscar_contacto`, `link_whatsapp` (mensaje ya cargado, Victor toca Enviar) `anotar_pendiente`, `mis_pendientes`, `marcar_hecho` (libreta privada en Vercel Blob, `notas/pendientes.json`) y `consultar_gemini` (segunda opinión de otra IA).
+
+Chat de la página (1.1.0): `api/chat.js` usa Gemini gratis (`gemini-flash-latest`, cae a `gemini-2.5-flash`) con las mismas herramientas de `lib/nucleo.js`. La página pública manda `POST /<CLAVE>/chat`; la clave llega una vez por el link `https://mirkinv.github.io/centro-de-mando/#clave=...` y queda solo en el teléfono (localStorage `cdm-clave`). Para el Constructor se reusa `lib/nucleo.js` + `api/chat.js` cambiando las herramientas.
 
 - Se aloja gratis en Vercel (proyecto con carpeta raíz `mcp`). Solo se vuelve a publicar si cambia esta carpeta desde la última publicación (`ignoreCommand`; la primera vez siempre publica).
 - Lee `estado.json` de main (lo actualiza el informe de las 8:13).
-- Variables en Vercel (privadas): `CLAVE` (obligatoria, 16+ letras), `AGENDA` (JSON `[{"nombre","tel","nota"}]`), `GEMINI_API_KEY` y `GEMINI_MODELO` (opcionales).
+- Variables en Vercel (privadas): `CLAVE` (obligatoria, 16+ letras), `AGENDA` (JSON `[{"nombre","tel","nota"}]`), `GEMINI_API_KEY` (la necesita el chat) y `GEMINI_MODELO` (opcional). `BLOB_READ_WRITE_TOKEN` lo pone Vercel al conectar el almacenamiento Blob privado.
 - Dirección para Claude: `https://<proyecto>.vercel.app/<CLAVE>/mcp` en claude.ai → Ajustes → Conectores → Agregar conector personalizado.
 - El repo es PÚBLICO: nunca escribir acá teléfonos, precios, proveedores, clientes ni claves. Lo privado va en las variables de Vercel.
 - Protocolo MCP "Streamable HTTP" sin estado y sin dependencias (`api/mcp.js`). Para sumar otra IA, agregar una herramienta como `consultar_gemini`.

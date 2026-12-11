@@ -4,7 +4,7 @@ Asistente de Victor: desde cualquier chat de Claude (también en el teléfono) c
 
 Herramientas: `estado_general`, `pendientes_hoy`, `ver_app_o_negocio`, `hilos_y_accesos`, `buscar_contacto`, `link_whatsapp` (mensaje ya cargado, Victor toca Enviar) `anotar_pendiente`, `mis_pendientes`, `marcar_hecho` (libreta privada en Vercel Blob, `notas/pendientes.json`) y `consultar_gemini` (segunda opinión de otra IA).
 
-Chat de la página (1.1.0): `api/chat.js` usa Gemini gratis (`gemini-flash-latest`, cae a `gemini-2.5-flash`) con las mismas herramientas de `lib/nucleo.js`. La página pública manda `POST /<CLAVE>/chat`; la clave llega una vez por el link `https://mirkinv.github.io/centro-de-mando/#clave=...` y queda solo en el teléfono (localStorage `cdm-clave`). Para el Constructor se reusa `lib/nucleo.js` + `api/chat.js` cambiando las herramientas.
+Chat de la página (1.1.0): `api/chat.js` usa Gemini gratis (`gemini-flash-lite-latest`, con respaldo y corte a los 25 s) con las mismas herramientas de `lib/nucleo.js`. La página pública manda `POST /<CLAVE>/chat`; la clave llega una vez por el link `https://mirkinv.github.io/centro-de-mando/#clave=...` y queda solo en el teléfono (localStorage `cdm-clave`). Para el Constructor se reusa `lib/nucleo.js` + `api/chat.js` cambiando las herramientas.
 
 - Se aloja gratis en Vercel (proyecto con carpeta raíz `mcp`). Se vuelve a publicar en cada cambio de main (es gratis y tarda segundos).
 - Lee `estado.json` de main (lo actualiza el informe de las 8:13).

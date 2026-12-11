@@ -2,7 +2,7 @@
 // POST /<CLAVE>/chat  { mensajes: [{ rol: 'yo'|'asistente', texto }] }  →  { texto, herramientas }
 import { HERRAMIENTAS, claveOk, leerCuerpo, cors } from '../lib/nucleo.js';
 
-const MODELOS = [process.env.GEMINI_MODELO, 'gemini-flash-latest', 'gemini-flash-lite-latest', 'gemini-3.5-flash-lite'].filter(Boolean);
+const MODELOS = [process.env.GEMINI_MODELO, 'gemini-flash-lite-latest', 'gemini-3.5-flash-lite', 'gemini-flash-latest'].filter(Boolean);
 const MAX_VUELTAS = 5;
 
 // Gemini no necesita "consultar_gemini" (ya es Gemini)
@@ -33,7 +33,10 @@ async function llamarGemini(contents) {
   const key = process.env.GEMINI_API_KEY;
   let ultimoError = '';
   for (const modelo of MODELOS) {
-    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modelo}:generateContent`, {
+    let r;
+    try {
+      r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modelo}:generateContent`, {
+      signal: AbortSignal.timeout(25000), // si un modelo se cuelga, pasa al siguiente
       method: 'POST',
       headers: { 'content-type': 'application/json', 'x-goog-api-key': key },
       body: JSON.stringify({
@@ -42,7 +45,8 @@ async function llamarGemini(contents) {
         tools: [{ functionDeclarations: DECLARACIONES }],
         generationConfig: { temperature: 0.4 }
       })
-    });
+      });
+    } catch (e) { ultimoError = `${modelo}: no respondió a tiempo`; continue; }
     const j = await r.json().catch(() => ({}));
     if (r.ok) return j;
     ultimoError = `${r.status}: ${j?.error?.message || 'sin detalle'}`;

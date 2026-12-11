@@ -1,11 +1,21 @@
 {
- "actualizado": "2026-12-10T14:15:00-03:00",
+ "actualizado": "2026-12-11T08:20:00-03:00",
  "frase": "NOA Equipa prueba todo; el Constructor es el producto.",
  "hoy": [
+  {
+   "texto": "ERP: cambiar la clave de la base y cargarla en GitHub (2 pasos) para guardar la copia completa",
+   "link": "https://claude.ai/code/project/chan_01Kb2UDiFJqUoV8iVyqarUJW?thread=cmsg_01Kb2UDiFJqUoV8iVyqarUJWXCJtkJMKPeGcoyTKbTEw3G",
+   "nivel": "rojo"
+  },
   {
    "texto": "Cerrar el prepedido de NOA Equipa con Sebastián",
    "link": "https://claude.ai/artifact/Xi3ih1xG5DVV9rTdpWzYmb",
    "nivel": "rojo"
+  },
+  {
+   "texto": "Piletas: confirmar el precio vigente para mandar los mensajes a los referidos",
+   "link": "https://claude.ai/code/project/chan_01Kb2UDiFJqUoV8iVyqarUJW?thread=cmsg_01Kb2UDiFJqUoV8iVyqarUJWSfbnXvKdSgp9G1NcUDRRVN",
+   "nivel": "amarillo"
   },
   {
    "texto": "Fenix: confirmar si sus precios incluyen IVA",
@@ -13,8 +23,13 @@
    "nivel": "amarillo"
   },
   {
-   "texto": "Pagar Supabase Pro para revivir el ERP",
-   "link": "https://supabase.com/dashboard/org/_/billing",
+   "texto": "CRM para equipos: elegir el plan en la tarjeta",
+   "link": "https://claude.ai/code/project/chan_01Kb2UDiFJqUoV8iVyqarUJW?thread=cmsg_01Kb2UDiFJqUoV8iVyqarUJW2TQ1NVop34aaJiiFYPgMte",
+   "nivel": "amarillo"
+  },
+  {
+   "texto": "Inmex: probar la versión 0.12 en el g05",
+   "link": "https://claude.ai/code/project/chan_01Kb2UDiFJqUoV8iVyqarUJW?thread=cmsg_01Kb2UDiFJqUoV8iVyqarUJWDBzp9qugPXY6XLacUeA2jW",
    "nivel": "amarillo"
   },
   {
@@ -27,29 +42,29 @@
   {
    "nombre": "Control Constructor",
    "estado": "verde",
-   "detalle": "Revisión diaria y copia nocturna al día",
-   "ultimo": "2026-12-08",
+   "detalle": "Versión 1.32: pedidos y stock. Revisión y copia nocturna al día",
+   "ultimo": "2026-12-09",
    "link": "https://universopiscinas.com.ar/constructor/"
   },
   {
    "nombre": "CRM vendedor",
    "estado": "verde",
-   "detalle": "Envío masivo publicado; base sin revisar (otra cuenta)",
+   "detalle": "Publicado y base respondiendo; seguridad de la base sin revisar (otra cuenta)",
    "ultimo": "2026-12-03",
    "link": "https://crm-vendedor-chi.vercel.app"
   },
   {
    "nombre": "Inmex 360",
    "estado": "amarillo",
-   "detalle": "Captura con el celular por confirmar",
+   "detalle": "Versión 0.12 publicada; falta probarla en el g05",
    "ultimo": "2026-12-04",
    "link": "https://mirkinv.github.io/inmex/"
   },
   {
    "nombre": "ERP Obras",
-   "estado": "rojo",
-   "detalle": "Base pausada: se pierde el 28/02/2027 si no se copia",
-   "ultimo": "2026-11-30",
+   "estado": "amarillo",
+   "detalle": "Base prendida otra vez; precios ya pasados al Constructor; falta guardar la copia completa",
+   "ultimo": "2026-12-11",
    "vence": "2027-02-28",
    "link": "https://supabase.com/dashboard/project/pmopjcfllixkjfjyjtmn"
   }

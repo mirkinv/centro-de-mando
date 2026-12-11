@@ -4,7 +4,7 @@ Asistente de Victor: desde cualquier chat de Claude (también en el teléfono) c
 
 Herramientas: `estado_general`, `pendientes_hoy`, `ver_app_o_negocio`, `hilos_y_accesos`, `buscar_contacto`, `link_whatsapp` (mensaje ya cargado, Victor toca Enviar) y `consultar_gemini` (segunda opinión de otra IA).
 
-- Se aloja gratis en Vercel (proyecto con carpeta raíz `mcp`). Solo se vuelve a publicar si cambia esta carpeta (`ignoreCommand`).
+- Se aloja gratis en Vercel (proyecto con carpeta raíz `mcp`). Solo se vuelve a publicar si cambia esta carpeta desde la última publicación (`ignoreCommand`; la primera vez siempre publica).
 - Lee `estado.json` de main (lo actualiza el informe de las 8:13).
 - Variables en Vercel (privadas): `CLAVE` (obligatoria, 16+ letras), `AGENDA` (JSON `[{"nombre","tel","nota"}]`), `GEMINI_API_KEY` y `GEMINI_MODELO` (opcionales).
 - Dirección para Claude: `https://<proyecto>.vercel.app/<CLAVE>/mcp` en claude.ai → Ajustes → Conectores → Agregar conector personalizado.

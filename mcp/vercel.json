@@ -1,0 +1,17 @@
+{
+  "ignoreCommand": "git diff --quiet HEAD^ HEAD ./",
+  "rewrites": [
+    {
+      "source": "/:clave/mcp",
+      "destination": "/api/mcp?clave=:clave"
+    },
+    {
+      "source": "/mcp",
+      "destination": "/api/mcp"
+    },
+    {
+      "source": "/",
+      "destination": "/api/mcp"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "centro-de-mando-mcp",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Conector MCP del Centro de mando de Victor (Vercel, gratis)",
+  "engines": { "node": ">=18" }
+}

@@ -7,7 +7,7 @@
 <style>
 :root{--bg:#f4f1ea;--card:#fff;--ink:#1f2a24;--muted:#66706a;--line:#ddd8cc;--verde:#2f8f4e;--amarillo:#d39a10;--rojo:#c3402c;--acc:#1f2a24}
 @media (prefers-color-scheme:dark){:root{--bg:#141a17;--card:#1e2622;--ink:#eef0ea;--muted:#9aa59e;--line:#2e3833;--acc:#eef0ea}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-right));padding-block:20px 40px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-right));padding-block:20px 96px}
 main{max-width:980px;margin:0 auto;display:grid;gap:22px}
 h1{margin:0;font-size:28px}h2{margin:0 0 10px;font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
 .sub{color:var(--muted);font-size:14px}
@@ -20,6 +20,21 @@ a{color:inherit}a.btn{display:inline-flex;align-items:center;min-height:44px;pad
 .hoy a{display:flex;align-items:center;min-height:48px;text-decoration:none;border-bottom:1px solid var(--line)}.hoy a:last-child{border:0}
 .quieto{font-size:13px;color:var(--rojo);font-weight:600}
 .t{font-weight:700}.small{font-size:14px;color:var(--muted)}
+.fab{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));min-height:56px;padding:0 20px;border-radius:28px;border:0;background:var(--acc);color:var(--bg);font:600 17px system-ui;box-shadow:0 4px 14px #0004;cursor:pointer;z-index:5}
+.hoja{position:fixed;inset:0;background:#0006;display:none;z-index:10}.hoja.abierta{display:flex;align-items:flex-end;justify-content:center}
+.panel{background:var(--bg);width:100%;max-width:640px;height:min(88dvh,760px);border-radius:16px 16px 0 0;display:flex;flex-direction:column;border:1px solid var(--line)}
+.cab{display:flex;align-items:center;justify-content:space-between;padding:8px 8px 8px 16px;border-bottom:1px solid var(--line)}
+.x{width:44px;height:44px;border:0;background:none;color:var(--ink);font-size:26px;cursor:pointer}
+.msgs{flex:1;min-height:0;overflow:auto;padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.m{max-width:88%;padding:10px 12px;border-radius:14px;white-space:pre-wrap;word-wrap:break-word;overflow-wrap:anywhere}
+.m.yo{align-self:flex-end;background:var(--acc);color:var(--bg)}.m.asistente{align-self:flex-start;background:var(--card);border:1px solid var(--line)}
+.m.error{border-color:var(--rojo)}
+.chips{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;padding:6px 14px;flex:0 0 auto}.chips button{flex:0 0 auto;white-space:nowrap}.chips button{min-height:44px;padding:0 12px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:14px system-ui;cursor:pointer}
+.pie{display:flex;gap:8px;padding:10px 14px max(10px,env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.pie textarea{flex:1;min-height:48px;max-height:120px;resize:none;border:1px solid var(--line);border-radius:12px;padding:12px;font:16px system-ui;background:var(--card);color:var(--ink)}
+.pie button,.btn2{min-height:48px;padding:0 16px;border-radius:12px;border:0;background:var(--acc);color:var(--bg);font:600 16px system-ui;cursor:pointer}
+.btn2.sec{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.sinclave{padding:16px;display:grid;gap:10px}.sinclave input{min-height:48px;border:1px solid var(--line);border-radius:12px;padding:0 12px;font:16px system-ui;background:var(--card);color:var(--ink)}
 </style></head><body><main>
 <header><h1>Centro de mando</h1><div class="sub" id="sub">Cargando…</div></header>
 <section><h2>Hoy espera por vos</h2><div class="card hoy" id="hoy"></div></section>
@@ -52,4 +67,59 @@ fetch('estado.json?'+Date.now()).then(r=>r.json()).then(d=>{
  document.getElementById('acc').innerHTML=d.accesos.map(([n,u])=>`<a class="btn" href="${e(u)}" target="_blank" rel="noopener">${e(n)}</a>`).join('');
  document.getElementById('sk').innerHTML=d.skills.map(([g,l])=>`<div class="row"><span class="t">${e(g)}:</span><span class="small">${e(l)}</span></div>`).join('');
 }).catch(()=>document.getElementById('sub').textContent='No se pudo leer el estado. Probá recargar.');
-</script></body></html>
+</script><button class="fab" id="abrirChat" aria-label="Abrir el asistente">💬 Asistente</button>
+<div class="hoja" id="hoja" role="dialog" aria-modal="true" aria-label="Asistente">
+ <div class="panel">
+  <div class="cab"><b>Asistente del Centro de mando</b><button class="x" id="cerrarChat" aria-label="Cerrar">×</button></div>
+  <div id="cuerpoChat" style="display:contents"></div>
+ </div>
+</div>
+<script>
+(()=>{
+const API='https://centro-de-mando-mcp.vercel.app/';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const conLinks=t=>esc(t).replace(/https?:\/\/[^\s<)]+/g,u=>`<a href="${u}" target="_blank" rel="noopener">${u.length>60?u.slice(0,57)+'…':u}</a>`).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
+// La clave llega una sola vez por el link (#clave=...) y queda solo en este teléfono.
+const m=location.hash.match(/clave=([^&]+)/);
+if(m){localStorage.setItem('cdm-clave',decodeURIComponent(m[1]));history.replaceState(null,'',location.pathname+location.search);setTimeout(abrir,300)}
+let hist=JSON.parse(localStorage.getItem('cdm-chat')||'[]');
+const guardar=()=>localStorage.setItem('cdm-chat',JSON.stringify(hist.slice(-40)));
+function pintar(){
+ const c=$('cuerpoChat');
+ if(!localStorage.getItem('cdm-clave')){
+  c.innerHTML=`<div class="sinclave"><div>Para usar el asistente abrí una vez el link que te pasó Claude, o pegá la clave acá:</div><input id="inClave" type="password" autocomplete="off" placeholder="Clave"><button class="btn2" id="okClave">Activar</button><button class="btn2 sec" id="cancelar1">Cancelar</button></div>`;
+  $('okClave').onclick=()=>{const v=$('inClave').value.trim();if(v){localStorage.setItem('cdm-clave',v);pintar()}};
+  $('cancelar1').onclick=cerrar;return}
+ c.innerHTML=`<div class="msgs" id="msgs"></div><div class="chips" id="chips"></div><div class="pie"><textarea id="inMsg" rows="1" placeholder="Escribí acá…"></textarea><button id="enviar">Enviar</button></div>`;
+ const ms=$('msgs');
+ ms.innerHTML=(hist.length?hist:[{rol:'asistente',texto:'Hola Victor. Preguntame cómo va todo, qué tenés pendiente, o decime "anotá…" y lo guardo.'}]).map(x=>`<div class="m ${x.rol}${x.error?' error':''}">${conLinks(x.texto)}</div>`).join('');
+ ms.scrollTop=ms.scrollHeight;
+ const sug=['¿Qué tengo pendiente hoy?','¿Cómo va NOA Equipa?','Anotá: llamar a Sebastián','WhatsApp de Piletas'];
+ $('chips').innerHTML=sug.map(t=>`<button>${esc(t)}</button>`).join('')+(hist.length?'<button id="borrar">🧹 Empezar de nuevo</button>':'');
+ $('chips').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.id==='borrar'){hist=[];guardar();pintar()}else enviar(b.textContent)});
+ $('enviar').onclick=()=>enviar($('inMsg').value);
+ $('inMsg').onkeydown=ev=>{if(ev.key==='Enter'&&!ev.shiftKey){ev.preventDefault();enviar($('inMsg').value)}};
+}
+let ocupado=false;
+async function enviar(t){
+ t=String(t||'').trim();if(!t||ocupado)return;ocupado=true;
+ hist.push({rol:'yo',texto:t});guardar();pintar();
+ const ms=$('msgs');ms.insertAdjacentHTML('beforeend','<div class="m asistente" id="pensando">Pensando…</div>');ms.scrollTop=ms.scrollHeight;
+ try{
+  const r=await fetch(API+encodeURIComponent(localStorage.getItem('cdm-clave'))+'/chat',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({mensajes:hist.filter(x=>!x.error).slice(-12)})});
+  const j=await r.json().catch(()=>({}));
+  if(r.status===401){localStorage.removeItem('cdm-clave');hist.pop();throw new Error('La clave no es correcta. Volvé a abrir el link que te pasó Claude.')}
+  if(!r.ok)throw new Error(j.error||'No pude responder ahora.');
+  hist.push({rol:'asistente',texto:j.texto});
+ }catch(e){hist.push({rol:'asistente',texto:(e.message==='Failed to fetch'?'Sin conexión. Probá de nuevo en un rato.':e.message),error:true})}
+ ocupado=false;guardar();pintar();setTimeout(()=>$('inMsg')&&$('inMsg').focus(),50);
+}
+function abrir(){$('hoja').classList.add('abierta');pintar()}
+function cerrar(){$('hoja').classList.remove('abierta')}
+$('abrirChat').onclick=abrir;$('cerrarChat').onclick=cerrar;
+$('hoja').onclick=ev=>{if(ev.target.id==='hoja')cerrar()};
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape')cerrar()});
+})();
+</script>
+</body></html>

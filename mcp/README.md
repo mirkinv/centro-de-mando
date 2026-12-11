@@ -12,3 +12,7 @@ Chat de la página (1.1.0): `api/chat.js` usa Gemini gratis (`gemini-flash-lite-
 - Dirección para Claude: `https://<proyecto>.vercel.app/<CLAVE>/mcp` en claude.ai → Ajustes → Conectores → Agregar conector personalizado.
 - El repo es PÚBLICO: nunca escribir acá teléfonos, precios, proveedores, clientes ni claves. Lo privado va en las variables de Vercel.
 - Protocolo MCP "Streamable HTTP" sin estado y sin dependencias (`api/mcp.js`). Para sumar otra IA, agregar una herramienta como `consultar_gemini`.
+
+## Asistente del Control Constructor (`api/constructor.js`)
+`POST /api/constructor` con `Authorization: Bearer <sesión de Supabase del Constructor>` y `{ empresa, datos, mensajes }`.
+Verifica la sesión y que sea admin del sistema (por ahora solo Victor), y responde con Gemini usando los datos que arma la app. La clave de Gemini es la misma `GEMINI_API_KEY` de este proyecto.

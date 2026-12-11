@@ -6,7 +6,7 @@ Herramientas: `estado_general`, `pendientes_hoy`, `ver_app_o_negocio`, `hilos_y_
 
 Chat de la página (1.1.0): `api/chat.js` usa Gemini gratis (`gemini-flash-latest`, cae a `gemini-2.5-flash`) con las mismas herramientas de `lib/nucleo.js`. La página pública manda `POST /<CLAVE>/chat`; la clave llega una vez por el link `https://mirkinv.github.io/centro-de-mando/#clave=...` y queda solo en el teléfono (localStorage `cdm-clave`). Para el Constructor se reusa `lib/nucleo.js` + `api/chat.js` cambiando las herramientas.
 
-- Se aloja gratis en Vercel (proyecto con carpeta raíz `mcp`). Solo se vuelve a publicar si cambia esta carpeta desde la última publicación (`ignoreCommand`; la primera vez siempre publica).
+- Se aloja gratis en Vercel (proyecto con carpeta raíz `mcp`). Se vuelve a publicar en cada cambio de main (es gratis y tarda segundos).
 - Lee `estado.json` de main (lo actualiza el informe de las 8:13).
 - Variables en Vercel (privadas): `CLAVE` (obligatoria, 16+ letras), `AGENDA` (JSON `[{"nombre","tel","nota"}]`), `GEMINI_API_KEY` (la necesita el chat) y `GEMINI_MODELO` (opcional). `BLOB_READ_WRITE_TOKEN` lo pone Vercel al conectar el almacenamiento Blob privado.
 - Dirección para Claude: `https://<proyecto>.vercel.app/<CLAVE>/mcp` en claude.ai → Ajustes → Conectores → Agregar conector personalizado.

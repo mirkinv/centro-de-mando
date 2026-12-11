@@ -255,10 +255,11 @@ export const HERRAMIENTAS = [
     async run({ pregunta }) {
       const key = process.env.GEMINI_API_KEY;
       if (!key) return 'Gemini no está conectado: falta la variable GEMINI_API_KEY en Vercel.';
-      const modelos = [process.env.GEMINI_MODELO, 'gemini-flash-latest', 'gemini-flash-lite-latest'].filter(Boolean);
+      const modelos = [process.env.GEMINI_MODELO, 'gemini-flash-lite-latest', 'gemini-3.5-flash-lite', 'gemini-flash-latest'].filter(Boolean);
       let r, j = {}, modelo;
       for (modelo of modelos) {
         r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modelo}:generateContent`, {
+          signal: AbortSignal.timeout(25000),
           method: 'POST',
           headers: { 'content-type': 'application/json', 'x-goog-api-key': key },
           body: JSON.stringify({

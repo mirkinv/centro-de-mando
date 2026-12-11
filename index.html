@@ -79,7 +79,7 @@ fetch('estado.json?'+Date.now()).then(r=>r.json()).then(d=>{
 const API='https://centro-de-mando-mcp.vercel.app/';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const conLinks=t=>esc(t).replace(/https?:\/\/[^\s<)]+/g,u=>`<a href="${u}" target="_blank" rel="noopener">${u.length>60?u.slice(0,57)+'…':u}</a>`).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
+const conLinks=t=>esc(t).replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)|(https?:\/\/[^\s<)]+)/g,(m,txt,u1,u2)=>{const u=u1||u2;const v=txt||(u.length>60?u.slice(0,57)+'…':u);return `<a href="${u}" target="_blank" rel="noopener">${v}</a>`}).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/`([^`]+)`/g,'$1').replace(/^\s*[-*] /gm,'• ');
 // La clave llega una sola vez por el link (#clave=...) y queda solo en este teléfono.
 const m=location.hash.match(/clave=([^&]+)/);
 if(m){localStorage.setItem('cdm-clave',decodeURIComponent(m[1]));history.replaceState(null,'',location.pathname+location.search);setTimeout(abrir,300)}

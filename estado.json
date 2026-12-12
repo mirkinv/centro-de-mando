@@ -1,11 +1,11 @@
 {
- "actualizado": "2026-12-11T08:20:00-03:00",
+ "actualizado": "2026-12-12T08:20:00-03:00",
  "frase": "NOA Equipa prueba todo; el Constructor es el producto.",
  "hoy": [
   {
-   "texto": "ERP: cambiar la clave de la base y cargarla en GitHub (2 pasos) para guardar la copia completa",
-   "link": "https://claude.ai/code/project/chan_01Kb2UDiFJqUoV8iVyqarUJW?thread=cmsg_01Kb2UDiFJqUoV8iVyqarUJWXCJtkJMKPeGcoyTKbTEw3G",
-   "nivel": "rojo"
+   "texto": "Piletas: elegir el nombre nuevo en la tarjeta",
+   "link": "https://claude.ai/code/project/chan_01Kb2UDiFJqUoV8iVyqarUJW?thread=cmsg_01Kb2UDiFJqUoV8iVyqarUJWMyEApq7Ww2iSqTvvkMGPGn",
+   "nivel": "amarillo"
   },
   {
    "texto": "Cerrar el prepedido de NOA Equipa con Sebastián",
@@ -28,11 +28,6 @@
    "nivel": "amarillo"
   },
   {
-   "texto": "Inmex: probar la versión 0.12 en el g05",
-   "link": "https://claude.ai/code/project/chan_01Kb2UDiFJqUoV8iVyqarUJW?thread=cmsg_01Kb2UDiFJqUoV8iVyqarUJWDBzp9qugPXY6XLacUeA2jW",
-   "nivel": "amarillo"
-  },
-  {
    "texto": "Pasar el email de Sebastián para invitarlo al Constructor",
    "link": "https://claude.ai/code/project/chan_01Kb2UDiFJqUoV8iVyqarUJW",
    "nivel": "amarillo"
@@ -42,15 +37,15 @@
   {
    "nombre": "Control Constructor",
    "estado": "verde",
-   "detalle": "Versión 1.32: pedidos y stock. Revisión y copia nocturna al día",
-   "ultimo": "2026-12-09",
+   "detalle": "Versión 1.33: asistente con IA en prueba. Revisión y copia nocturna al día",
+   "ultimo": "2026-12-11",
    "link": "https://universopiscinas.com.ar/constructor/"
   },
   {
    "nombre": "CRM vendedor",
    "estado": "verde",
-   "detalle": "Publicado y base respondiendo; seguridad de la base sin revisar (otra cuenta)",
-   "ultimo": "2026-12-03",
+   "detalle": "Versión 0.5: pantalla Hoy con seguimientos. Publicado y base respondiendo",
+   "ultimo": "2026-12-11",
    "link": "https://crm-vendedor-chi.vercel.app"
   },
   {
@@ -62,8 +57,8 @@
   },
   {
    "nombre": "ERP Obras",
-   "estado": "amarillo",
-   "detalle": "Base prendida otra vez; precios ya pasados al Constructor; falta guardar la copia completa",
+   "estado": "verde",
+   "detalle": "Copia completa guardada en GitHub; base pausada otra vez",
    "ultimo": "2026-12-11",
    "vence": "2027-02-28",
    "link": "https://supabase.com/dashboard/project/pmopjcfllixkjfjyjtmn"

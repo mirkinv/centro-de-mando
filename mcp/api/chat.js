@@ -1,8 +1,7 @@
 // Chat de la página del Centro de mando: Gemini (gratis) + las mismas herramientas del conector MCP.
 // POST /<CLAVE>/chat  { mensajes: [{ rol: 'yo'|'asistente', texto }] }  →  { texto, herramientas }
-import { HERRAMIENTAS, claveOk, leerCuerpo, cors } from '../lib/nucleo.js';
+import { HERRAMIENTAS, claveOk, leerCuerpo, cors, pedirGemini } from '../lib/nucleo.js';
 
-const MODELOS = [process.env.GEMINI_MODELO, 'gemini-flash-lite-latest', 'gemini-3.5-flash-lite', 'gemini-flash-latest'].filter(Boolean);
 const MAX_VUELTAS = 5;
 
 // Gemini no necesita "consultar_gemini" (ya es Gemini)
@@ -30,29 +29,13 @@ Reglas:
 }
 
 async function llamarGemini(contents) {
-  const key = process.env.GEMINI_API_KEY;
-  let ultimoError = '';
-  for (const modelo of MODELOS) {
-    let r;
-    try {
-      r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modelo}:generateContent`, {
-      signal: AbortSignal.timeout(25000), // si un modelo se cuelga, pasa al siguiente
-      method: 'POST',
-      headers: { 'content-type': 'application/json', 'x-goog-api-key': key },
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: instrucciones() }] },
-        contents,
-        tools: [{ functionDeclarations: DECLARACIONES }],
-        generationConfig: { temperature: 0.4 }
-      })
-      });
-    } catch (e) { ultimoError = `${modelo}: no respondió a tiempo`; continue; }
-    const j = await r.json().catch(() => ({}));
-    if (r.ok) return j;
-    ultimoError = `${r.status}: ${j?.error?.message || 'sin detalle'}`;
-    if (![404, 429, 500, 503].includes(r.status)) break; // prueba otro modelo si este no existe o está saturado
-  }
-  throw new Error(`Gemini respondió con error (${ultimoError})`);
+  const { j } = await pedirGemini({
+    systemInstruction: { parts: [{ text: instrucciones() }] },
+    contents,
+    tools: [{ functionDeclarations: DECLARACIONES }],
+    generationConfig: { temperature: 0.4 }
+  });
+  return j;
 }
 
 export async function conversar(mensajes) {

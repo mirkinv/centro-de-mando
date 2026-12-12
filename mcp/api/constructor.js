@@ -4,11 +4,10 @@
 // - La clave de Gemini queda acá (Vercel), nunca en el teléfono.
 // - Solo responde a un usuario con sesión válida del Constructor; por ahora solo al admin del sistema (Victor).
 // - Los datos los arma la app con lo que ese usuario ya puede ver (RLS por empresa): no se lee la base desde acá.
-import { leerCuerpo, cors } from '../lib/nucleo.js';
+import { leerCuerpo, cors, pedirGemini } from '../lib/nucleo.js';
 
 const SB_URL = 'https://tgyleckvjeqpndhhjksq.supabase.co';
 const SB_KEY = 'sb_publishable_UXMhInXTsm9TCI_xgIpbZw_BBF_Krfj'; // clave pública (la misma que usa la app)
-const MODELOS = [process.env.GEMINI_MODELO, 'gemini-flash-lite-latest', 'gemini-3.5-flash-lite', 'gemini-flash-latest'].filter(Boolean);
 const MAX_DATOS = 60000;
 
 async function usuarioPermitido(token) {
@@ -39,23 +38,8 @@ ${datos}`;
 }
 
 async function llamarGemini(sistema, contents) {
-  let ultimoError = '';
-  for (const modelo of MODELOS) {
-    let r;
-    try {
-      r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modelo}:generateContent`, {
-        signal: AbortSignal.timeout(25000),
-        method: 'POST',
-        headers: { 'content-type': 'application/json', 'x-goog-api-key': process.env.GEMINI_API_KEY },
-        body: JSON.stringify({ systemInstruction: { parts: [{ text: sistema }] }, contents, generationConfig: { temperature: 0.3 } })
-      });
-    } catch { ultimoError = `${modelo}: no respondió a tiempo`; continue; }
-    const j = await r.json().catch(() => ({}));
-    if (r.ok) return (j.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('').trim();
-    ultimoError = `${r.status}: ${j?.error?.message || 'sin detalle'}`;
-    if (![404, 429, 500, 503].includes(r.status)) break;
-  }
-  throw new Error(`La IA no respondió (${ultimoError}). Probá de nuevo en un rato.`);
+  const { j } = await pedirGemini({ systemInstruction: { parts: [{ text: sistema }] }, contents, generationConfig: { temperature: 0.3 } });
+  return (j.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('').trim();
 }
 
 export default async function handler(req, res) {

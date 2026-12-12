@@ -7,7 +7,7 @@
 const ESTADO_URL = process.env.ESTADO_URL || 'https://raw.githubusercontent.com/mirkinv/centro-de-mando/main/estado.json';
 export const PROYECTO = 'https://claude.ai/code/project/chan_01Kb2UDiFJqUoV8iVyqarUJW';
 const PAGINA = 'https://mirkinv.github.io/centro-de-mando/';
-export const VERSION = '1.1.0';
+export const VERSION = '1.2.0';
 
 const EMOJI = { verde: '🟢', amarillo: '🟡', rojo: '🔴' };
 const sinTildes = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
@@ -253,29 +253,57 @@ export const HERRAMIENTAS = [
     inputSchema: { type: 'object', properties: { pregunta: { type: 'string' } }, required: ['pregunta'] },
     annotations: { readOnlyHint: true, openWorldHint: true },
     async run({ pregunta }) {
-      const key = process.env.GEMINI_API_KEY;
-      if (!key) return 'Gemini no está conectado: falta la variable GEMINI_API_KEY en Vercel.';
-      const modelos = [process.env.GEMINI_MODELO, 'gemini-flash-lite-latest', 'gemini-3.5-flash-lite', 'gemini-flash-latest'].filter(Boolean);
-      let r, j = {}, modelo;
-      for (modelo of modelos) {
-        r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modelo}:generateContent`, {
-          signal: AbortSignal.timeout(25000),
-          method: 'POST',
-          headers: { 'content-type': 'application/json', 'x-goog-api-key': key },
-          body: JSON.stringify({
-            systemInstruction: { parts: [{ text: 'Respondé en castellano rioplatense, corto y concreto.' }] },
-            contents: [{ role: 'user', parts: [{ text: pregunta }] }]
-          })
-        });
-        j = await r.json().catch(() => ({}));
-        if (r.ok || ![404, 429, 500, 503].includes(r.status)) break;
-      }
-      if (!r.ok) return `Gemini respondió con error (${r.status}): ${j?.error?.message || 'sin detalle'}`;
+      let j, modelo;
+      try {
+        ({ j, modelo } = await pedirGemini({
+          systemInstruction: { parts: [{ text: 'Respondé en castellano rioplatense, corto y concreto.' }] },
+          contents: [{ role: 'user', parts: [{ text: pregunta }] }]
+        }));
+      } catch (e) { return `${e.message} (${e.detalle || ''})`; }
       const t = (j.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('').trim();
       return t ? `Gemini (${modelo}) dice:\n${t}` : 'Gemini no devolvió texto.';
     }
   }
 ];
+
+// ---------- Gemini compartido (chat, Constructor y consultar_gemini) ----------
+// Prueba los modelos en orden, empezando por el último que anduvo; si todos fallan, espera y reintenta una vez.
+// gemini-flash-latest se cuelga cuando hay mucha demanda: va último y con menos tiempo.
+const MODELOS_GEMINI = [process.env.GEMINI_MODELO, 'gemini-flash-lite-latest', 'gemini-3.5-flash-lite', 'gemini-flash-latest'].filter(Boolean);
+const ESPERA_MS = { 'gemini-flash-latest': 15000 };
+let modeloQueAnduvo = '';
+const dormir = ms => new Promise(r => setTimeout(r, ms));
+export async function pedirGemini(cuerpo, { vueltas = 2, maxMs = 45000 } = {}) {
+  const limite = Date.now() + maxMs; // nunca dejar al teléfono esperando más de ~45 s
+  const key = process.env.GEMINI_API_KEY;
+  if (!key) throw new Error('Falta conectar la IA (GEMINI_API_KEY en Vercel).');
+  const errores = [];
+  for (let v = 0; v < vueltas; v++) {
+    if (v) { if (limite - Date.now() < 8000) break; await dormir(2500); }
+    const orden = modeloQueAnduvo ? [modeloQueAnduvo, ...MODELOS_GEMINI.filter(m => m !== modeloQueAnduvo)] : MODELOS_GEMINI;
+    for (const modelo of orden) {
+      const queda = limite - Date.now();
+      if (queda < 3000) { v = vueltas; break; }
+      let r;
+      try {
+        r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modelo}:generateContent`, {
+          signal: AbortSignal.timeout(Math.min(ESPERA_MS[modelo] || 20000, queda)),
+          method: 'POST',
+          headers: { 'content-type': 'application/json', 'x-goog-api-key': key },
+          body: JSON.stringify(cuerpo)
+        });
+      } catch { errores.push(`${modelo}: tardó demasiado`); continue; }
+      const j = await r.json().catch(() => ({}));
+      if (r.ok && j.candidates?.length) { modeloQueAnduvo = modelo; return { j, modelo }; }
+      errores.push(`${modelo}: ${r.status} ${j?.error?.status || (r.ok ? 'sin respuesta' : '')}`.trim());
+      if (!r.ok && ![404, 408, 429, 500, 502, 503, 504].includes(r.status)) { v = vueltas; break; } // error del pedido: reintentar no sirve
+    }
+  }
+  console.error('Gemini falló:', errores.join(' | '));
+  const e = new Error('La IA de Google está saturada en este momento. Probá de nuevo en un minuto.');
+  e.detalle = errores.join(' | ');
+  throw e;
+}
 
 export function claveOk(req) {
   const CLAVE = process.env.CLAVE;

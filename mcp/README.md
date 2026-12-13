@@ -24,3 +24,8 @@ Verifica la sesión y que sea admin del sistema (por ahora solo Victor), y respo
 - Centro de mando: Vercel Blob privado `perfil/centro.json`, editor en la página (💬 → ⚙️, `/<CLAVE>/perfil`) y herramientas `aprender`, `crear_habilidad`, `activar_o_pausar`, `ver_conocimiento` (también por el conector de Claude: los hilos guardan lo que Victor decide).
 - `anotar_pendiente` acepta `hilo` (link del hilo de Claude) y no duplica.
 - CRM y Constructor guardan su conocimiento en su propia base (por usuario / por empresa) y lo mandan con cada pregunta.
+
+## General para todos los asistentes (1.4.0)
+- `perfil/general.json` (Blob privado): conocimiento y habilidades que Victor setea para TODOS sus asistentes; cada ítem lleva `para` (`todos`, `centro`, `crm`, `constructor`). Se edita en la página → 💬 → ⚙️ → 🌐 General, o con la herramienta `cambiar_general`. Va primero en las instrucciones y manda sobre lo propio.
+- Centro de mando y Constructor lo leen directo (`generalPara`). El CRM lo pide a `GET /api/general?app=crm` con la sesión del usuario (+ `x-sb-apikey`, su clave pública).
+- Registro de mejoras `perfil/mejoras.json` (últimas 300): toda alta, cambio, pausa o baja en cualquier asistente. CRM y Constructor lo mandan con `POST /api/general {app, accion:'mejora', cambio, item}` (Constructor: solo admin del sistema). La revisión diaria lo lee con `mejoras_recientes` y propone qué pasar a General.

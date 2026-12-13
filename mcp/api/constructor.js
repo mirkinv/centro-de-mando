@@ -5,13 +5,13 @@
 // - Solo responde a un usuario con sesión válida del Constructor; por ahora solo al admin del sistema (Victor).
 // - Los datos los arma la app con lo que ese usuario ya puede ver (RLS por empresa): no se lee la base desde acá.
 import { leerCuerpo, cors, pedirGemini } from '../lib/nucleo.js';
-import { textoPerfilEnviado } from '../lib/perfil.js';
+import { textoPerfilEnviado, generalPara } from '../lib/perfil.js';
 
 const SB_URL = 'https://tgyleckvjeqpndhhjksq.supabase.co';
 const SB_KEY = 'sb_publishable_UXMhInXTsm9TCI_xgIpbZw_BBF_Krfj'; // clave pública (la misma que usa la app)
 const MAX_DATOS = 60000;
 
-async function usuarioPermitido(token) {
+export async function usuarioPermitido(token) {
   if (!token) return { ok: false, error: 'Entrá de nuevo a la app.' };
   const h = { apikey: SB_KEY, authorization: `Bearer ${token}` };
   const u = await fetch(`${SB_URL}/auth/v1/user`, { headers: h, signal: AbortSignal.timeout(8000) });
@@ -61,7 +61,7 @@ export default async function handler(req, res) {
     .map(m => ({ role: m.rol === 'asistente' ? 'model' : 'user', parts: [{ text: m.texto.slice(0, 3000) }] }));
   if (!contents.length || contents[contents.length - 1].role !== 'user') return json(400, { error: 'Falta tu pregunta' });
   try {
-    const texto = await llamarGemini(instrucciones(String(c.empresa || 'tu empresa').slice(0, 120), String(c.datos || '(sin datos)').slice(0, MAX_DATOS), textoPerfilEnviado(c.perfil)), contents);
+    const texto = await llamarGemini(instrucciones(String(c.empresa || 'tu empresa').slice(0, 120), String(c.datos || '(sin datos)').slice(0, MAX_DATOS), (await generalPara('constructor')) + textoPerfilEnviado(c.perfil)), contents);
     return json(200, { texto: texto || 'No me salió una respuesta, probá preguntar de otra forma.' });
   } catch (e) { return json(502, { error: e.message }); }
 }

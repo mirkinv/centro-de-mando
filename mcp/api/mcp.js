@@ -20,7 +20,7 @@ export async function atender(msg) {
         serverInfo: { name: 'centro-de-mando', title: 'Centro de mando de Victor', version: VERSION },
         instructions: 'Asistente del Centro de mando de Victor (Tucumán). Respondé con la fecha primero, en castellano rioplatense, corto, y con links directos. ' +
           'Para estado y pendientes usá estado_general o pendientes_hoy; para mensajes, link_whatsapp. Nunca mandes mensajes: solo armá el link para que Victor toque Enviar. ' +
-          'Si sos un hilo de Claude y dejás una decisión o tarea esperando a Victor, anotala en el momento con anotar_pendiente (con el link del hilo en hilo). Cuando Victor decida algo que los asistentes tienen que saber, guardalo con aprender.'
+          'Si sos un hilo de Claude y dejás una decisión o tarea esperando a Victor, anotala en el momento con anotar_pendiente (con el link del hilo en hilo). Cuando Victor decida algo que los asistentes tienen que saber, guardalo con aprender (solo este asistente) o con cambiar_general (todos sus asistentes). Para la revisión diaria, mejoras_recientes muestra qué cambió en cada asistente.'
       });
     }
     case 'ping': return ok(id, {});

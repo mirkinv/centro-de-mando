@@ -1,6 +1,10 @@
 {
   "rewrites": [
     {
+      "source": "/:clave/general",
+      "destination": "/api/perfil?clave=:clave&cual=general"
+    },
+    {
       "source": "/:clave/perfil",
       "destination": "/api/perfil?clave=:clave"
     },

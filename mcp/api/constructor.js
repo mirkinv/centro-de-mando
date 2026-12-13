@@ -5,6 +5,7 @@
 // - Solo responde a un usuario con sesión válida del Constructor; por ahora solo al admin del sistema (Victor).
 // - Los datos los arma la app con lo que ese usuario ya puede ver (RLS por empresa): no se lee la base desde acá.
 import { leerCuerpo, cors, pedirGemini } from '../lib/nucleo.js';
+import { textoPerfilEnviado } from '../lib/perfil.js';
 
 const SB_URL = 'https://tgyleckvjeqpndhhjksq.supabase.co';
 const SB_KEY = 'sb_publishable_UXMhInXTsm9TCI_xgIpbZw_BBF_Krfj'; // clave pública (la misma que usa la app)
@@ -21,7 +22,7 @@ async function usuarioPermitido(token) {
   return { ok: true };
 }
 
-function instrucciones(empresa, datos) {
+function instrucciones(empresa, datos, perfil = '') {
   const hoy = new Date().toLocaleDateString('es-AR', { timeZone: 'America/Argentina/Buenos_Aires', weekday: 'long', day: 'numeric', month: 'numeric', year: 'numeric' });
   return `Sos el asistente de la app Control Constructor para la empresa "${empresa}". Hoy es ${hoy}.
 Reglas:
@@ -31,7 +32,7 @@ Reglas:
 - Si en los datos no hay importes es porque este usuario no ve la plata: no hables de plata.
 - Para que alguien haga algo, armá un link de WhatsApp con el texto cargado: https://wa.me/NUMERO?text=TEXTO (NUMERO = el "whatsapp" de los datos, TEXTO con %20 en lugar de espacios). Nunca digas que lo mandaste vos.
 - No podés cargar, cambiar ni borrar nada en la app: decí en qué pantalla hacerlo (Inicio, Obras, Cargar, Nómina, Más).
-- Los montos son en pesos argentinos salvo que diga US$.
+- Los montos son en pesos argentinos salvo que diga US$.${perfil}
 
 DATOS DE LA EMPRESA (armados por la app al momento de la pregunta):
 ${datos}`;
@@ -60,7 +61,7 @@ export default async function handler(req, res) {
     .map(m => ({ role: m.rol === 'asistente' ? 'model' : 'user', parts: [{ text: m.texto.slice(0, 3000) }] }));
   if (!contents.length || contents[contents.length - 1].role !== 'user') return json(400, { error: 'Falta tu pregunta' });
   try {
-    const texto = await llamarGemini(instrucciones(String(c.empresa || 'tu empresa').slice(0, 120), String(c.datos || '(sin datos)').slice(0, MAX_DATOS)), contents);
+    const texto = await llamarGemini(instrucciones(String(c.empresa || 'tu empresa').slice(0, 120), String(c.datos || '(sin datos)').slice(0, MAX_DATOS), textoPerfilEnviado(c.perfil)), contents);
     return json(200, { texto: texto || 'No me salió una respuesta, probá preguntar de otra forma.' });
   } catch (e) { return json(502, { error: e.message }); }
 }

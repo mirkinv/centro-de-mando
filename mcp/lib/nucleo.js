@@ -4,12 +4,12 @@
 // Variables en Vercel: CLAVE (obligatoria), AGENDA (JSON privado), GEMINI_API_KEY y GEMINI_MODELO (opcionales).
 // Este archivo está en un repo PÚBLICO: nunca escribir acá teléfonos, precios, proveedores ni claves.
 
-import { leerPerfil, guardarItem, buscarItem, guardarPerfil } from './perfil.js';
+import { leerPerfil, guardarItem, buscarItem, guardarPerfil, leerMejoras, DESTINOS } from './perfil.js';
 
 const ESTADO_URL = process.env.ESTADO_URL || 'https://raw.githubusercontent.com/mirkinv/centro-de-mando/main/estado.json';
 export const PROYECTO = 'https://claude.ai/code/project/chan_01Kb2UDiFJqUoV8iVyqarUJW';
 const PAGINA = 'https://mirkinv.github.io/centro-de-mando/';
-export const VERSION = '1.3.0';
+export const VERSION = '1.4.0';
 
 const EMOJI = { verde: '🟢', amarillo: '🟡', rojo: '🔴' };
 const sinTildes = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
@@ -310,6 +310,41 @@ export const HERRAMIENTAS = [
       if (!x) return `No encontré "${titulo}".`;
       x.activo = !!activo; x.actualizado = new Date().toISOString(); await guardarPerfil(l);
       return `${x.activo ? 'Activado' : 'Pausado'}: "${x.titulo}".`;
+    }
+  },
+  {
+    name: 'ver_general',
+    title: 'Ver lo general de todos los asistentes',
+    description: 'Lista lo GENERAL: conocimiento y habilidades que Victor setea para todos sus asistentes a la vez (Centro de mando, CRM y Constructor), con a cuáles aplica.',
+    inputSchema: { type: 'object', properties: {} },
+    annotations: { readOnlyHint: true },
+    async run() {
+      const l = await leerPerfil('general');
+      const f = x => `${x.activo ? '✅' : '⏸️'} [${x.tipo}] ${x.titulo} → ${(x.para || ['todos']).join(', ')}${x.tipo === 'habilidad' ? ` — ${x.cuando}` : ''}`;
+      return (l.map(f).join('\n') || '(nada general todavía)') + `\n\nSe edita en ${PAGINA} → 💬 Asistente → ⚙️ → General.`;
+    }
+  },
+  {
+    name: 'cambiar_general',
+    title: 'Sumar o cambiar algo general (todos los asistentes)',
+    description: 'Guarda conocimiento o una habilidad GENERAL que leen todos los asistentes de Victor (o solo los elegidos en "para"). Si ya existe con ese título, lo reemplaza. Usar cuando Victor diga "para todos los asistentes…" o apruebe pasar una mejora de un asistente a los otros.',
+    inputSchema: { type: 'object', properties: { tipo: { type: 'string', enum: ['saber', 'habilidad'] }, titulo: { type: 'string' }, cuando: { type: 'string', description: 'Solo habilidades: en qué pedidos se usa' }, texto: { type: 'string' }, para: { type: 'array', items: { type: 'string', enum: ['todos', ...DESTINOS] }, description: 'A qué asistentes aplica (por defecto todos)' }, activo: { type: 'boolean' } }, required: ['tipo', 'titulo', 'texto'] },
+    async run({ tipo, titulo, cuando, texto, para, activo }) {
+      if (!hayNotas()) return 'El almacenamiento todavía no está conectado.';
+      const { item, nuevo } = await guardarItem({ tipo, titulo, cuando, texto, para: para?.length ? para : ['todos'], ...(activo === undefined ? {} : { activo }), fuente: 'victor' }, 'general');
+      return `${nuevo ? 'Sumado a lo general' : 'General actualizado'}: "${item.titulo}" → ${item.para.join(', ')}. Lo leen desde la próxima pregunta.`;
+    }
+  },
+  {
+    name: 'mejoras_recientes',
+    title: 'Mejoras recientes de los asistentes',
+    description: 'Lista lo que se sumó, cambió, pausó o dio de baja en el conocimiento y las habilidades de cada asistente (Centro de mando, CRM, Constructor y lo general) en los últimos días. Sirve para la revisión diaria: proponer qué mejora de uno conviene pasar a lo general o a los otros.',
+    inputSchema: { type: 'object', properties: { dias: { type: 'number', description: 'Cuántos días mirar (por defecto 1)' } } },
+    annotations: { readOnlyHint: true },
+    async run({ dias }) {
+      const l = await leerMejoras(Math.min(Math.max(Number(dias) || 1, 1), 60));
+      if (!l.length) return 'Sin cambios en los asistentes en ese período.';
+      return l.map(x => `${x.fecha.slice(0, 10)} · ${x.asistente} · ${x.accion} ${x.tipo} "${x.titulo}"${x.cuando ? ` (cuándo: ${x.cuando})` : ''}${x.quien ? ` · por ${x.quien}` : ''}\n   ${x.texto.replace(/\n/g, ' ')}`).join('\n');
     }
   },
   {

@@ -34,7 +34,7 @@ a{color:inherit}a.btn{display:inline-flex;align-items:center;min-height:44px;pad
 .pie textarea{flex:1;min-height:48px;max-height:120px;resize:none;border:1px solid var(--line);border-radius:12px;padding:12px;font:16px system-ui;background:var(--card);color:var(--ink)}
 .pie button,.btn2{min-height:48px;padding:0 16px;border-radius:12px;border:0;background:var(--acc);color:var(--bg);font:600 16px system-ui;cursor:pointer}
 .btn2.sec{background:var(--card);color:var(--ink);border:1px solid var(--line)}
-.cfg{flex:1;min-height:0;overflow:auto;padding:12px 14px;display:grid;gap:10px;align-content:start}.cfg h3{margin:8px 0 0;font-size:15px}.it{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:6px}.it.off{opacity:.55}.it .t{font-weight:600}.it .small{white-space:pre-wrap}.fila{display:flex;gap:8px;flex-wrap:wrap}.fila .btn2{min-height:44px;font-size:14px;padding:0 12px}.cfg input,.cfg textarea{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:16px system-ui;background:var(--card);color:var(--ink)}.cfg textarea{min-height:140px}.cfg label{font-size:14px;display:grid;gap:4px}.ayudacfg{font-size:14px;opacity:.8}
+.cfg{flex:1;min-height:0;overflow:auto;padding:12px 14px;display:grid;gap:10px;align-content:start}.cfg h3{margin:8px 0 0;font-size:15px}.it{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:6px}.it.off{opacity:.55}.it .t{font-weight:600}.it .small{white-space:pre-wrap}.fila{display:flex;gap:8px;flex-wrap:wrap}.fila .btn2{min-height:44px;font-size:14px;padding:0 12px}.cfg input,.cfg textarea{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:16px system-ui;background:var(--card);color:var(--ink)}.cfg textarea{min-height:140px}.cfg label{font-size:14px;display:grid;gap:4px}.ayudacfg{font-size:14px;opacity:.8}.chk{display:flex!important;align-items:center;gap:6px;min-height:44px;font-size:15px}.chk input{width:22px;min-height:22px;height:22px}.pest .btn2{flex:1}
 .sinclave{padding:16px;display:grid;gap:10px}.sinclave input{min-height:48px;border:1px solid var(--line);border-radius:12px;padding:0 12px;font:16px system-ui;background:var(--card);color:var(--ink)}
 </style></head><body><main>
 <header><h1>Centro de mando</h1><div class="sub" id="sub">Cargando…</div></header>
@@ -118,8 +118,10 @@ async function enviar(t){
 }
 
 // ---------- ⚙️ Conocimiento y habilidades (se guardan en el servidor, privado) ----------
-let modo='chat',items=[],editando=null,borrarOk=false;
-const urlPerfil=()=>API+encodeURIComponent(localStorage.getItem('cdm-clave'))+'/perfil';
+let modo='chat',items=[],editando=null,borrarOk=false,cual='centro';
+const urlPerfil=()=>API+encodeURIComponent(localStorage.getItem('cdm-clave'))+(cual==='general'?'/general':'/perfil');
+const DEST={todos:'Todos',centro:'Centro de mando',crm:'CRM',constructor:'Constructor'};
+const paraTxt=x=>(x.para||['todos']).map(d=>DEST[d]||d).join(', ');
 async function pedirPerfil(cuerpo){
  const r=await fetch(urlPerfil(),cuerpo?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(cuerpo)}:{});
  const j=await r.json().catch(()=>({}));
@@ -129,25 +131,29 @@ async function pedirPerfil(cuerpo){
 }
 async function abrirCfg(){if(!localStorage.getItem('cdm-clave'))return pintar();modo='cfg';editando=null;$('tituloHoja').textContent='Conocimiento y habilidades';$('cuerpoChat').innerHTML='<div class="cfg">Cargando…</div>';try{await pedirPerfil()}catch(e){$('cuerpoChat').innerHTML=`<div class="cfg"><div>${esc(e.message)}</div><button class="btn2 sec" id="volverC">Volver al chat</button></div>`;$('volverC').onclick=volverChat;return}pintarCfg()}
 function volverChat(){modo='chat';$('tituloHoja').textContent='Asistente del Centro de mando';pintar()}
-function tarjetaItem(x){return `<div class="it ${x.activo?'':'off'}"><div class="t">${x.activo?'✅':'⏸️'} ${esc(x.titulo)}</div>${x.cuando?`<div class="small"><b>Cuándo:</b> ${esc(x.cuando)}</div>`:''}<div class="small">${esc(x.texto.length>220?x.texto.slice(0,217)+'…':x.texto)}</div><div class="fila"><button class="btn2 sec" data-ed="${x.id}">✎ Editar</button><button class="btn2 sec" data-sw="${x.id}">${x.activo?'⏸️ Pausar':'▶️ Activar'}</button></div></div>`}
+function tarjetaItem(x){return `<div class="it ${x.activo?'':'off'}"><div class="t">${x.activo?'✅':'⏸️'} ${esc(x.titulo)}</div>${cual==='general'?`<div class="small"><b>Para:</b> ${esc(paraTxt(x))}</div>`:''}${x.cuando?`<div class="small"><b>Cuándo:</b> ${esc(x.cuando)}</div>`:''}<div class="small">${esc(x.texto.length>220?x.texto.slice(0,217)+'…':x.texto)}</div><div class="fila"><button class="btn2 sec" data-ed="${x.id}">✎ Editar</button><button class="btn2 sec" data-sw="${x.id}">${x.activo?'⏸️ Pausar':'▶️ Activar'}</button></div></div>`}
 function pintarCfg(){
  const c=$('cuerpoChat');
  if(editando){
   const x=editando,hab=x.tipo==='habilidad';
   c.innerHTML=`<div class="cfg"><div class="ayudacfg">${hab?'Una habilidad es una forma de hacer algo: el asistente la usa cuando el pedido coincide con "cuándo".':'El asistente tiene esto presente en cada respuesta.'}</div>
   <label>${hab?'Nombre':'Tema'}<input id="cT" maxlength="80" value="${esc(x.titulo||'')}" placeholder="${hab?'Ej.: Pedir seña':'Ej.: Nombre de la fábrica de piletas'}"></label>
+  ${cual==='general'?`<div class="small"><b>Para qué asistentes</b></div><div class="fila">${Object.keys(DEST).map(d=>`<label class="chk"><input type="checkbox" data-para="${d}" ${(x.para||['todos']).includes(d)?'checked':''}> ${DEST[d]}</label>`).join('')}</div>`:''}
   ${hab?`<label>Cuándo usarla<input id="cC" maxlength="240" value="${esc(x.cuando||'')}" placeholder="Ej.: Cuando un cliente confirma una pileta"></label>`:''}
   <label>${hab?'Pasos':'Qué tiene que saber'}<textarea id="cX" maxlength="2500" placeholder="${hab?'1. …\n2. …':'Escribilo como se lo dirías a alguien nuevo'}">${esc(x.texto||'')}</textarea></label>
   <div class="fila"><button class="btn2" id="cGuardar">Guardar</button>${x.id?`<button class="btn2 sec" id="cBorrar">${borrarOk?'¿Seguro? Tocá de nuevo':'🗑️ Borrar'}</button>`:''}<button class="btn2 sec" id="cCancelar">Cancelar</button></div><div id="cErr" class="small"></div></div>`;
   $('cCancelar').onclick=()=>{editando=null;borrarOk=false;pintarCfg()};
-  $('cGuardar').onclick=async()=>{const it={...x,titulo:$('cT').value,texto:$('cX').value};if(hab)it.cuando=$('cC').value;if(!it.titulo.trim()||!it.texto.trim()){$('cErr').textContent='Completá el '+(hab?'nombre':'tema')+' y el texto.';return}$('cGuardar').disabled=true;try{await pedirPerfil({accion:'guardar',item:it});editando=null;pintarCfg()}catch(e){$('cErr').textContent=e.message;$('cGuardar').disabled=false}};
+  c.querySelectorAll('[data-para]').forEach(k=>k.onchange=()=>{const t=c.querySelector('[data-para="todos"]');if(k.dataset.para==='todos'&&k.checked)c.querySelectorAll('[data-para]').forEach(o=>{if(o!==k)o.checked=false});else if(k.checked)t.checked=false});
+  $('cGuardar').onclick=async()=>{const it={...x,titulo:$('cT').value,texto:$('cX').value};if(hab)it.cuando=$('cC').value;if(cual==='general'){const p=[...c.querySelectorAll('[data-para]:checked')].map(k=>k.dataset.para);it.para=p.length?p:['todos']}if(!it.titulo.trim()||!it.texto.trim()){$('cErr').textContent='Completá el '+(hab?'nombre':'tema')+' y el texto.';return}$('cGuardar').disabled=true;try{await pedirPerfil({accion:'guardar',item:it});editando=null;pintarCfg()}catch(e){$('cErr').textContent=e.message;$('cGuardar').disabled=false}};
   if(x.id)$('cBorrar').onclick=async()=>{if(!borrarOk){borrarOk=true;pintarCfg();return}borrarOk=false;try{await pedirPerfil({accion:'borrar',id:x.id});editando=null;pintarCfg()}catch(e){$('cErr').textContent=e.message}};
   return}
  const sab=items.filter(x=>x.tipo==='saber'),hab=items.filter(x=>x.tipo==='habilidad');
- c.innerHTML=`<div class="cfg"><div class="ayudacfg">Lo que el asistente sabe y cómo hace las cosas. También aprende solo cuando le decís "acordate que…" o "cada vez que… hacé…".</div>
+ c.innerHTML=`<div class="cfg"><div class="fila pest"><button class="btn2 ${cual==='centro'?'':'sec'}" data-cual="centro">🧭 Este asistente</button><button class="btn2 ${cual==='general'?'':'sec'}" data-cual="general">🌐 General (todos)</button></div>
+ <div class="ayudacfg">${cual==='general'?'Lo que cargues acá lo leen todos tus asistentes (Centro de mando, CRM y Constructor) además de lo propio de cada uno, y manda sobre lo propio. No pongas claves ni contraseñas.':'Lo que este asistente sabe y cómo hace las cosas. También aprende solo cuando le decís "acordate que…" o "cada vez que… hacé…".'}</div>
  <h3>📚 Conocimiento</h3>${sab.map(tarjetaItem).join('')||'<div class="small">Nada todavía.</div>'}<button class="btn2 sec" id="nuevoS">+ Nuevo conocimiento</button>
  <h3>🛠️ Habilidades</h3>${hab.map(tarjetaItem).join('')||'<div class="small">Ninguna todavía.</div>'}<button class="btn2 sec" id="nuevoH">+ Nueva habilidad</button>
  <button class="btn2" id="volverC">Volver al chat</button></div>`;
+ c.querySelectorAll('[data-cual]').forEach(b=>b.onclick=async()=>{if(b.dataset.cual===cual)return;cual=b.dataset.cual;c.innerHTML='<div class="cfg">Cargando…</div>';try{await pedirPerfil()}catch(e){c.innerHTML=`<div class="cfg">${esc(e.message)}</div>`;return}pintarCfg()});
  $('nuevoS').onclick=()=>{editando={tipo:'saber'};pintarCfg()};$('nuevoH').onclick=()=>{editando={tipo:'habilidad'};pintarCfg()};$('volverC').onclick=volverChat;
  c.querySelectorAll('[data-ed]').forEach(b=>b.onclick=()=>{editando=items.find(x=>x.id===b.dataset.ed);borrarOk=false;pintarCfg()});
  c.querySelectorAll('[data-sw]').forEach(b=>b.onclick=async()=>{const x=items.find(i=>i.id===b.dataset.sw);b.disabled=true;try{await pedirPerfil({accion:'guardar',item:{...x,activo:!x.activo}});pintarCfg()}catch(e){b.disabled=false;b.textContent=e.message}});

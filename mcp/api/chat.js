@@ -1,7 +1,7 @@
 // Chat de la página del Centro de mando: Gemini (gratis) + las mismas herramientas del conector MCP.
 // POST /<CLAVE>/chat  { mensajes: [{ rol: 'yo'|'asistente', texto }] }  →  { texto, herramientas }
 import { HERRAMIENTAS, claveOk, leerCuerpo, cors, pedirGemini } from '../lib/nucleo.js';
-import { leerPerfil, textoPerfil } from '../lib/perfil.js';
+import { leerPerfil, textoPerfil, generalPara } from '../lib/perfil.js';
 
 const MAX_VUELTAS = 5;
 
@@ -27,7 +27,7 @@ Reglas:
 - Cuando menciones una página, hilo o contacto, poné el link directo que te dan las herramientas.
 - Para mandar un mensaje a alguien, armá el link de WhatsApp con link_whatsapp; nunca digas que lo enviaste vos.
 - Si te piden programar, cambiar una app o algo que no podés hacer, decí que lo pida en el chat del proyecto de Claude: https://claude.ai/code/project/chan_01Kb2UDiFJqUoV8iVyqarUJW
-- Si Victor dice "acordate que…", "de ahora en más…" o decide algo, guardalo con aprender. Si dice "cada vez que… hacé…", con crear_habilidad. Si queda algo para hacer, con anotar_pendiente.
+- Si Victor dice "acordate que…", "de ahora en más…" o decide algo, guardalo con aprender. Si dice "cada vez que… hacé…", con crear_habilidad. Si queda algo para hacer, con anotar_pendiente. Si dice que algo vale "para todos los asistentes" (CRM, Constructor), usá cambiar_general.
 - Antes de hacer algo que coincide con una de tus HABILIDADES, cargala con usar_habilidad y seguí sus pasos.${perfil}`;
 }
 
@@ -47,7 +47,7 @@ export async function conversar(mensajes) {
     .map(m => ({ role: m.rol === 'asistente' ? 'model' : 'user', parts: [{ text: m.texto.slice(0, 4000) }] }));
   if (!contents.length || contents[contents.length - 1].role !== 'user') throw new Error('Falta tu pregunta');
   const usadas = [];
-  const perfil = await leerPerfil().then(textoPerfil).catch(() => '');
+  const perfil = (await generalPara('centro')) + await leerPerfil().then(textoPerfil).catch(() => '');
   for (let vuelta = 0; vuelta < MAX_VUELTAS; vuelta++) {
     const j = await llamarGemini(contents, perfil);
     const cand = j.candidates?.[0];

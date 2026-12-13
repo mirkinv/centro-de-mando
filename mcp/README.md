@@ -16,3 +16,11 @@ Chat de la página (1.1.0): `api/chat.js` usa Gemini gratis (`gemini-flash-lite-
 ## Asistente del Control Constructor (`api/constructor.js`)
 `POST /api/constructor` con `Authorization: Bearer <sesión de Supabase del Constructor>` y `{ empresa, datos, mensajes }`.
 Verifica la sesión y que sea admin del sistema (por ahora solo Victor), y responde con Gemini usando los datos que arma la app. La clave de Gemini es la misma `GEMINI_API_KEY` de este proyecto.
+
+## Conocimiento y habilidades (1.3.0)
+`lib/perfil.js`. Mismo formato en los tres asistentes: `{ tipo: 'saber' | 'habilidad', titulo, cuando, texto, activo }`.
+- **Conocimiento** (saber): va entero en cada consulta.
+- **Habilidades**: como las Agent Skills (SKILL.md): nombre y "cuándo" siempre a la vista; los pasos se cargan con `usar_habilidad` solo cuando hacen falta.
+- Centro de mando: Vercel Blob privado `perfil/centro.json`, editor en la página (💬 → ⚙️, `/<CLAVE>/perfil`) y herramientas `aprender`, `crear_habilidad`, `activar_o_pausar`, `ver_conocimiento` (también por el conector de Claude: los hilos guardan lo que Victor decide).
+- `anotar_pendiente` acepta `hilo` (link del hilo de Claude) y no duplica.
+- CRM y Constructor guardan su conocimiento en su propia base (por usuario / por empresa) y lo mandan con cada pregunta.

@@ -1,6 +1,10 @@
 {
   "rewrites": [
     {
+      "source": "/:clave/perfil",
+      "destination": "/api/perfil?clave=:clave"
+    },
+    {
       "source": "/:clave/chat",
       "destination": "/api/chat?clave=:clave"
     },

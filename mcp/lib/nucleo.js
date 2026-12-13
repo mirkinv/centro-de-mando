@@ -4,10 +4,12 @@
 // Variables en Vercel: CLAVE (obligatoria), AGENDA (JSON privado), GEMINI_API_KEY y GEMINI_MODELO (opcionales).
 // Este archivo está en un repo PÚBLICO: nunca escribir acá teléfonos, precios, proveedores ni claves.
 
+import { leerPerfil, guardarItem, buscarItem, guardarPerfil } from './perfil.js';
+
 const ESTADO_URL = process.env.ESTADO_URL || 'https://raw.githubusercontent.com/mirkinv/centro-de-mando/main/estado.json';
 export const PROYECTO = 'https://claude.ai/code/project/chan_01Kb2UDiFJqUoV8iVyqarUJW';
 const PAGINA = 'https://mirkinv.github.io/centro-de-mando/';
-export const VERSION = '1.2.0';
+export const VERSION = '1.3.0';
 
 const EMOJI = { verde: '🟢', amarillo: '🟡', rojo: '🔴' };
 const sinTildes = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
@@ -74,7 +76,7 @@ async function guardarNotas(lista) {
 const hoyAr = () => new Date().toLocaleDateString('sv-SE', { timeZone: 'America/Argentina/Buenos_Aires' });
 function lineaNota(n, i) {
   const vence = n.para ? (n.para < hoyAr() ? ` · ⚠️ era para el ${n.para}` : ` · para el ${n.para}`) : '';
-  return `${i + 1}. ${n.hecho ? '✅' : '📌'} ${n.texto}${n.negocio ? ` [${n.negocio}]` : ''}${vence}`;
+  return `${i + 1}. ${n.hecho ? '✅' : '📌'} ${n.texto}${n.negocio ? ` [${n.negocio}]` : ''}${vence}${n.hilo ? `\n   ${n.hilo}` : ''}`;
 }
 async function textoNotas(conHechos = false) {
   if (!hayNotas()) return 'La libreta de pendientes todavía no está conectada (falta el almacenamiento en Vercel).';
@@ -209,16 +211,21 @@ export const HERRAMIENTAS = [
       properties: {
         texto: { type: 'string', description: 'Qué hay que hacer, corto' },
         negocio: { type: 'string', description: 'App o negocio relacionado (opcional), ej. NOA Equipa, Constructor, Piletas' },
-        para: { type: 'string', description: 'Fecha límite AAAA-MM-DD (opcional)' }
+        para: { type: 'string', description: 'Fecha límite AAAA-MM-DD (opcional)' },
+        hilo: { type: 'string', description: 'Link al hilo de Claude donde se decide o sigue (opcional, https://claude.ai/...)' }
       },
       required: ['texto']
     },
-    async run({ texto, negocio, para }) {
+    async run({ texto, negocio, para, hilo }) {
       if (!hayNotas()) return 'La libreta de pendientes todavía no está conectada (falta el almacenamiento en Vercel).';
       const t = String(texto || '').trim().slice(0, 300);
       if (!t) return 'Decime qué querés anotar.';
       const l = await leerNotas();
-      l.push({ id: Date.now().toString(36), texto: t, negocio: negocio ? String(negocio).slice(0, 60) : '', para: /^\d{4}-\d{2}-\d{2}$/.test(para || '') ? para : '', creado: new Date().toISOString(), hecho: null });
+      const link = /^https:\/\/claude\.ai\/[^\s]{5,300}$/.test(String(hilo || '').trim()) ? String(hilo).trim() : '';
+      // si ya está anotado (mismo texto sin hacer), no lo repite: le suma el link si faltaba
+      const ya = l.find(x => !x.hecho && sinTildes(x.texto) === sinTildes(t));
+      if (ya) { if (link && !ya.hilo) { ya.hilo = link; await guardarNotas(l); } return `Ya estaba anotado: ${lineaNota(ya, l.indexOf(ya))}`; }
+      l.push({ id: Date.now().toString(36), texto: t, negocio: negocio ? String(negocio).slice(0, 60) : '', para: /^\d{4}-\d{2}-\d{2}$/.test(para || '') ? para : '', hilo: link, creado: new Date().toISOString(), hecho: null });
       await guardarNotas(l);
       return `Anotado: ${lineaNota(l[l.length - 1], l.length - 1)}`;
     }
@@ -244,6 +251,65 @@ export const HERRAMIENTAS = [
       n.hecho = new Date().toISOString();
       await guardarNotas(l);
       return `Listo, marcado como hecho: ${n.texto}`;
+    }
+  },
+  {
+    name: 'usar_habilidad',
+    title: 'Usar una habilidad',
+    description: 'Trae los pasos de una habilidad del asistente (por su nombre) para seguirlos. Usar antes de hacer algo que coincide con una habilidad de la lista.',
+    inputSchema: { type: 'object', properties: { nombre: { type: 'string' } }, required: ['nombre'] },
+    annotations: { readOnlyHint: true },
+    async run({ nombre }) {
+      const l = (await leerPerfil()).filter(x => x.tipo === 'habilidad' && x.activo);
+      const h = buscarItem(l, nombre);
+      return h ? `HABILIDAD "${h.titulo}" (${h.cuando})\n${h.texto}` : `No hay una habilidad activa llamada "${nombre}". Activas: ${l.map(x => x.titulo).join(', ') || 'ninguna'}.`;
+    }
+  },
+  {
+    name: 'ver_conocimiento',
+    title: 'Ver conocimiento y habilidades',
+    description: 'Lista lo que el asistente sabe (conocimiento) y sus habilidades, con cuáles están activas.',
+    inputSchema: { type: 'object', properties: {} },
+    annotations: { readOnlyHint: true },
+    async run() {
+      const l = await leerPerfil();
+      const f = x => `${x.activo ? '✅' : '⏸️'} ${x.titulo}${x.tipo === 'habilidad' ? ` — ${x.cuando}` : ''}`;
+      return `CONOCIMIENTO\n${l.filter(x => x.tipo === 'saber').map(f).join('\n') || '(nada)'}\n\nHABILIDADES\n${l.filter(x => x.tipo === 'habilidad').map(f).join('\n') || '(ninguna)'}\n\nSe edita en ${PAGINA} → 💬 Asistente → ⚙️.`;
+    }
+  },
+  {
+    name: 'aprender',
+    title: 'Aprender algo (conocimiento)',
+    description: 'Guarda o actualiza algo que el asistente tiene que saber siempre (una decisión, un dato, una regla, un precio). Usar cuando Victor diga "acordate que…", "de ahora en más…", o cuando un hilo de Claude decida algo que los asistentes deben saber. Si ya existe un tema con ese título, lo reemplaza.',
+    inputSchema: { type: 'object', properties: { titulo: { type: 'string', description: 'Tema corto, ej. "Nombre de la fábrica de piletas"' }, texto: { type: 'string', description: 'Lo que hay que saber, completo y concreto' }, fuente: { type: 'string', description: 'Quién lo cargó: victor, claude o un hilo (opcional)' } }, required: ['titulo', 'texto'] },
+    async run({ titulo, texto, fuente }) {
+      if (!hayNotas()) return 'El almacenamiento todavía no está conectado.';
+      const { item, nuevo } = await guardarItem({ tipo: 'saber', titulo, texto, fuente: fuente || 'victor' });
+      return `${nuevo ? 'Aprendido' : 'Actualizado'}: "${item.titulo}". Lo voy a tener en cuenta en cada respuesta.`;
+    }
+  },
+  {
+    name: 'crear_habilidad',
+    title: 'Crear o cambiar una habilidad',
+    description: 'Crea o reemplaza una habilidad: un procedimiento con nombre, cuándo usarlo y pasos. Usar cuando Victor diga "cada vez que… hacé…" o "enseñale a…".',
+    inputSchema: { type: 'object', properties: { nombre: { type: 'string' }, cuando: { type: 'string', description: 'En qué pedidos se usa' }, pasos: { type: 'string', description: 'Pasos numerados' } }, required: ['nombre', 'cuando', 'pasos'] },
+    async run({ nombre, cuando, pasos }) {
+      if (!hayNotas()) return 'El almacenamiento todavía no está conectado.';
+      const { item, nuevo } = await guardarItem({ tipo: 'habilidad', titulo: nombre, cuando, texto: pasos, fuente: 'victor' });
+      return `${nuevo ? 'Habilidad nueva' : 'Habilidad actualizada'}: "${item.titulo}".`;
+    }
+  },
+  {
+    name: 'activar_o_pausar',
+    title: 'Activar o pausar conocimiento o habilidad',
+    description: 'Activa o pausa (sin borrar) un tema de conocimiento o una habilidad, por su título.',
+    inputSchema: { type: 'object', properties: { titulo: { type: 'string' }, activo: { type: 'boolean' } }, required: ['titulo', 'activo'] },
+    async run({ titulo, activo }) {
+      if (!hayNotas()) return 'El almacenamiento todavía no está conectado.';
+      const l = await leerPerfil(); const x = buscarItem(l, titulo);
+      if (!x) return `No encontré "${titulo}".`;
+      x.activo = !!activo; x.actualizado = new Date().toISOString(); await guardarPerfil(l);
+      return `${x.activo ? 'Activado' : 'Pausado'}: "${x.titulo}".`;
     }
   },
   {

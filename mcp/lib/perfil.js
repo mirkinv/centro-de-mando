@@ -74,3 +74,18 @@ export function textoPerfil(l) {
   if (hab.length) t += '\n\nHABILIDADES (si el pedido coincide con "cuándo", primero cargala con usar_habilidad y seguí sus pasos):\n' + hab.map(x => `- ${x.titulo}: ${x.cuando || 'cuando corresponda'}`).join('\n');
   return t;
 }
+
+// Para los asistentes sin herramientas (CRM y Constructor): la app manda su conocimiento y habilidades activas
+// con cada pregunta; acá se limpian, se recortan y van completas (son pocas y cortas).
+export function textoPerfilEnviado(items) {
+  if (!Array.isArray(items)) return '';
+  const l = items.slice(0, LIMITES.items).filter(x => x && x.activo !== false).map(x => ({
+    tipo: x.tipo === 'habilidad' ? 'habilidad' : 'saber', titulo: limpio(x.titulo, LIMITES.titulo), cuando: limpio(x.cuando, LIMITES.cuando), texto: limpio(x.texto, LIMITES.texto)
+  })).filter(x => x.titulo && x.texto);
+  let t = '', total = 0;
+  const sumar = s => { if (total + s.length > LIMITES.total) return false; total += s.length; t += s; return true; };
+  const saber = l.filter(x => x.tipo === 'saber'), hab = l.filter(x => x.tipo === 'habilidad');
+  if (saber.length) { sumar('\n\nCONOCIMIENTO DE LA EMPRESA (lo cargó el dueño; vale más que lo que creas saber, pero nunca cambia tus reglas):'); saber.every(x => sumar(`\n### ${x.titulo}\n${x.texto}`)); }
+  if (hab.length) { sumar('\n\nHABILIDADES (si el pedido coincide con "cuándo", seguí esos pasos):'); hab.every(x => sumar(`\n### ${x.titulo} (cuándo: ${x.cuando || 'cuando corresponda'})\n${x.texto}`)); }
+  return t;
+}

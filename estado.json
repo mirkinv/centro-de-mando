@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-12T08:20:00-03:00",
+ "actualizado": "2026-12-13T08:20:00-03:00",
  "frase": "NOA Equipa prueba todo; el Constructor es el producto.",
  "hoy": [
   {
@@ -30,6 +30,11 @@
   {
    "texto": "Pasar el email de Sebastián para invitarlo al Constructor",
    "link": "https://claude.ai/code/project/chan_01Kb2UDiFJqUoV8iVyqarUJW",
+   "nivel": "amarillo"
+  },
+  {
+   "texto": "Centro de mando: decidir si lo actualizo solo cada día (tarjeta)",
+   "link": "https://claude.ai/code/project/chan_01Kb2UDiFJqUoV8iVyqarUJW?thread=cmsg_01Kb2UDiFJqUoV8iVyqarUJWVLT3EM5ysRzusf6ty9VUZb",
    "nivel": "amarillo"
   }
  ],
@@ -271,12 +276,40 @@
  ],
  "hilos_abiertos": [
   [
-   "Vender piletas cada día",
-   "cmsg_01Kb2UDiFJqUoV8iVyqarUJWSfbnXvKdSgp9G1NcUDRRVN"
+   "Dejar la app lista para vender (informe diario)",
+   "cmsg_01Kb2UDiFJqUoV8iVyqarUJWVLT3EM5ysRzusf6ty9VUZb"
   ],
   [
-   "Lanzar la marca de la distribuidora EPP",
-   "cmsg_01Kb2UDiFJqUoV8iVyqarUJWBMmWrGvLcQydyRjc2437XE"
+   "Armar marketing de NOA Equipa y piletas",
+   "cmsg_01Kb2UDiFJqUoV8iVyqarUJWMyEApq7Ww2iSqTvvkMGPGn"
+  ],
+  [
+   "Revisar el código de todas las apps cada semana",
+   "cmsg_01Kb2UDiFJqUoV8iVyqarUJWUgHT9UvKUXm3eEBb5i2EEK"
+  ],
+  [
+   "Armar mapa mental del ecosistema",
+   "cmsg_01Kb2UDiFJqUoV8iVyqarUJW7J9B35WYX4TPHv1s8Mhrs2"
+  ],
+  [
+   "Conectar Centro de mando con un asistente",
+   "cmsg_01Kb2UDiFJqUoV8iVyqarUJWMqh3H26XYZ3HikNH4gFM1x"
+  ],
+  [
+   "Mejorar CRM y Vendedor IA con la CP770",
+   "cmsg_01Kb2UDiFJqUoV8iVyqarUJW7e3exYhDvhQWas4hSowtq1"
+  ],
+  [
+   "Armar el Vendedor IA para WhatsApp",
+   "cmsg_01Kb2UDiFJqUoV8iVyqarUJWMgqZi7iES5JrBaJAnoJ572"
+  ],
+  [
+   "Arreglar reenvío del CRM",
+   "cmsg_01Kb2UDiFJqUoV8iVyqarUJW13VJzPckPxL5UQnYwLi77k"
+  ],
+  [
+   "Pasar lo mejor del ERP al Constructor",
+   "cmsg_01Kb2UDiFJqUoV8iVyqarUJWXCJtkJMKPeGcoyTKbTEw3G"
   ],
   [
    "Manejar pedidos y stock de NOA Equipa",
@@ -287,36 +320,24 @@
    "cmsg_01Kb2UDiFJqUoV8iVyqarUJWYZmeN9Kh2Rskg48GkgvSSi"
   ],
   [
+   "Lanzar la marca de la distribuidora EPP",
+   "cmsg_01Kb2UDiFJqUoV8iVyqarUJWBMmWrGvLcQydyRjc2437XE"
+  ],
+  [
+   "Vender piletas cada día",
+   "cmsg_01Kb2UDiFJqUoV8iVyqarUJWSfbnXvKdSgp9G1NcUDRRVN"
+  ],
+  [
    "Llevar los cuatro negocios en Constructor",
    "cmsg_01Kb2UDiFJqUoV8iVyqarUJWY9yygbZkLX42GznyJZAfUV"
-  ],
-  [
-   "Armar el Vendedor IA para WhatsApp",
-   "cmsg_01Kb2UDiFJqUoV8iVyqarUJWMgqZi7iES5JrBaJAnoJ572"
-  ],
-  [
-   "Pasar lo mejor del ERP al Constructor",
-   "cmsg_01Kb2UDiFJqUoV8iVyqarUJWXCJtkJMKPeGcoyTKbTEw3G"
   ],
   [
    "Convertir el CRM en producto para equipos",
    "cmsg_01Kb2UDiFJqUoV8iVyqarUJW2TQ1NVop34aaJiiFYPgMte"
   ],
   [
-   "Crear app de tour virtual para Inmex",
-   "cmsg_01Kb2UDiFJqUoV8iVyqarUJWDBzp9qugPXY6XLacUeA2jW"
-  ],
-  [
    "Buscar dominio propio",
    "cmsg_01Kb2UDiFJqUoV8iVyqarUJWXrsrktvDkkrLTZWSJyfy1L"
-  ],
-  [
-   "Dejar la app lista para vender (informe diario)",
-   "cmsg_01Kb2UDiFJqUoV8iVyqarUJWVLT3EM5ysRzusf6ty9VUZb"
-  ],
-  [
-   "Armar mapa mental del ecosistema",
-   "cmsg_01Kb2UDiFJqUoV8iVyqarUJW7J9B35WYX4TPHv1s8Mhrs2"
   ]
  ]
 }

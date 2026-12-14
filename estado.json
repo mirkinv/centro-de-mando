@@ -3,6 +3,11 @@
  "frase": "NOA Equipa prueba todo; el Constructor es el producto.",
  "hoy": [
   {
+   "texto": "Revisión semanal: 6 apps, nada grave, 8 a revisar",
+   "link": "https://claude.ai/code/project/chan_01Kb2UDiFJqUoV8iVyqarUJW?thread=cmsg_01Kb2UDiFJqUoV8iVyqarUJW9sLasdo4tbRfXweNvNiSJt",
+   "nivel": "amarillo"
+  },
+  {
    "texto": "ERP: cambiar la clave de la base y cargarla en GitHub (2 pasos) para guardar la copia completa",
    "link": "https://claude.ai/code/project/chan_01Kb2UDiFJqUoV8iVyqarUJW?thread=cmsg_01Kb2UDiFJqUoV8iVyqarUJWXCJtkJMKPeGcoyTKbTEw3G",
    "nivel": "rojo"
@@ -323,5 +328,11 @@
    "Armar mapa mental del ecosistema",
    "cmsg_01Kb2UDiFJqUoV8iVyqarUJW7J9B35WYX4TPHv1s8Mhrs2"
   ]
- ]
+ ],
+ "revision_codigo": {
+  "fecha": "2026-12-14",
+  "resumen": "Revisión semanal: 6 apps, nada grave, 8 a revisar",
+  "nivel": "amarillo",
+  "link": "https://claude.ai/code/project/chan_01Kb2UDiFJqUoV8iVyqarUJW?thread=cmsg_01Kb2UDiFJqUoV8iVyqarUJW9sLasdo4tbRfXweNvNiSJt"
+ }
 }

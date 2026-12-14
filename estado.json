@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-11T08:20:00-03:00",
+ "actualizado": "2026-12-14T08:20:00-03:00",
  "frase": "NOA Equipa prueba todo; el Constructor es el producto.",
  "hoy": [
   {
@@ -8,9 +8,9 @@
    "nivel": "amarillo"
   },
   {
-   "texto": "ERP: cambiar la clave de la base y cargarla en GitHub (2 pasos) para guardar la copia completa",
-   "link": "https://claude.ai/code/project/chan_01Kb2UDiFJqUoV8iVyqarUJW?thread=cmsg_01Kb2UDiFJqUoV8iVyqarUJWXCJtkJMKPeGcoyTKbTEw3G",
-   "nivel": "rojo"
+   "texto": "Piletas: elegir el nombre nuevo en la tarjeta",
+   "link": "https://claude.ai/code/project/chan_01Kb2UDiFJqUoV8iVyqarUJW?thread=cmsg_01Kb2UDiFJqUoV8iVyqarUJWMyEApq7Ww2iSqTvvkMGPGn",
+   "nivel": "amarillo"
   },
   {
    "texto": "Cerrar el prepedido de NOA Equipa con Sebastián",
@@ -33,13 +33,13 @@
    "nivel": "amarillo"
   },
   {
-   "texto": "Inmex: probar la versión 0.12 en el g05",
-   "link": "https://claude.ai/code/project/chan_01Kb2UDiFJqUoV8iVyqarUJW?thread=cmsg_01Kb2UDiFJqUoV8iVyqarUJWDBzp9qugPXY6XLacUeA2jW",
+   "texto": "Pasar el email de Sebastián para invitarlo al Constructor",
+   "link": "https://claude.ai/code/project/chan_01Kb2UDiFJqUoV8iVyqarUJW",
    "nivel": "amarillo"
   },
   {
-   "texto": "Pasar el email de Sebastián para invitarlo al Constructor",
-   "link": "https://claude.ai/code/project/chan_01Kb2UDiFJqUoV8iVyqarUJW",
+   "texto": "Centro de mando: decidir si lo actualizo solo cada día (tarjeta)",
+   "link": "https://claude.ai/code/project/chan_01Kb2UDiFJqUoV8iVyqarUJW?thread=cmsg_01Kb2UDiFJqUoV8iVyqarUJWVLT3EM5ysRzusf6ty9VUZb",
    "nivel": "amarillo"
   }
  ],
@@ -47,15 +47,15 @@
   {
    "nombre": "Control Constructor",
    "estado": "verde",
-   "detalle": "Versión 1.32: pedidos y stock. Revisión y copia nocturna al día",
-   "ultimo": "2026-12-09",
+   "detalle": "Versión 1.34: el asistente aprende lo de cada empresa y lo general. Revisión y copia al día",
+   "ultimo": "2026-12-13",
    "link": "https://universopiscinas.com.ar/constructor/"
   },
   {
    "nombre": "CRM vendedor",
    "estado": "verde",
-   "detalle": "Publicado y base respondiendo; seguridad de la base sin revisar (otra cuenta)",
-   "ultimo": "2026-12-03",
+   "detalle": "Versión 0.6: el asistente con conocimiento y habilidades configurables",
+   "ultimo": "2026-12-13",
    "link": "https://crm-vendedor-chi.vercel.app"
   },
   {
@@ -67,8 +67,8 @@
   },
   {
    "nombre": "ERP Obras",
-   "estado": "amarillo",
-   "detalle": "Base prendida otra vez; precios ya pasados al Constructor; falta guardar la copia completa",
+   "estado": "verde",
+   "detalle": "Copia completa guardada en GitHub; base pausada otra vez",
    "ultimo": "2026-12-11",
    "vence": "2027-02-28",
    "link": "https://supabase.com/dashboard/project/pmopjcfllixkjfjyjtmn"
@@ -281,12 +281,52 @@
  ],
  "hilos_abiertos": [
   [
-   "Vender piletas cada día",
-   "cmsg_01Kb2UDiFJqUoV8iVyqarUJWSfbnXvKdSgp9G1NcUDRRVN"
+   "Dejar la app lista para vender (informe diario)",
+   "cmsg_01Kb2UDiFJqUoV8iVyqarUJWVLT3EM5ysRzusf6ty9VUZb"
   ],
   [
-   "Lanzar la marca de la distribuidora EPP",
-   "cmsg_01Kb2UDiFJqUoV8iVyqarUJWBMmWrGvLcQydyRjc2437XE"
+   "Aprender del post de Instagram y mejorar la skill",
+   "cmsg_01Kb2UDiFJqUoV8iVyqarUJW4bWmsLdsyvExzfX7o2BQqc"
+  ],
+  [
+   "Calcular costo de la IA en los dos WhatsApp",
+   "cmsg_01Kb2UDiFJqUoV8iVyqarUJWVmckWvy1wc6Lp2PcoRzrYb"
+  ],
+  [
+   "Revisión semanal de código 14/12",
+   "cmsg_01Kb2UDiFJqUoV8iVyqarUJW9sLasdo4tbRfXweNvNiSJt"
+  ],
+  [
+   "Armar marketing de NOA Equipa y piletas",
+   "cmsg_01Kb2UDiFJqUoV8iVyqarUJWMyEApq7Ww2iSqTvvkMGPGn"
+  ],
+  [
+   "Revisar el código de todas las apps cada semana",
+   "cmsg_01Kb2UDiFJqUoV8iVyqarUJWUgHT9UvKUXm3eEBb5i2EEK"
+  ],
+  [
+   "Armar mapa mental del ecosistema",
+   "cmsg_01Kb2UDiFJqUoV8iVyqarUJW7J9B35WYX4TPHv1s8Mhrs2"
+  ],
+  [
+   "Conectar Centro de mando con un asistente",
+   "cmsg_01Kb2UDiFJqUoV8iVyqarUJWMqh3H26XYZ3HikNH4gFM1x"
+  ],
+  [
+   "Mejorar CRM y Vendedor IA con la CP770",
+   "cmsg_01Kb2UDiFJqUoV8iVyqarUJW7e3exYhDvhQWas4hSowtq1"
+  ],
+  [
+   "Armar el Vendedor IA para WhatsApp",
+   "cmsg_01Kb2UDiFJqUoV8iVyqarUJWMgqZi7iES5JrBaJAnoJ572"
+  ],
+  [
+   "Arreglar reenvío del CRM",
+   "cmsg_01Kb2UDiFJqUoV8iVyqarUJW13VJzPckPxL5UQnYwLi77k"
+  ],
+  [
+   "Pasar lo mejor del ERP al Constructor",
+   "cmsg_01Kb2UDiFJqUoV8iVyqarUJWXCJtkJMKPeGcoyTKbTEw3G"
   ],
   [
    "Manejar pedidos y stock de NOA Equipa",
@@ -297,36 +337,24 @@
    "cmsg_01Kb2UDiFJqUoV8iVyqarUJWYZmeN9Kh2Rskg48GkgvSSi"
   ],
   [
+   "Lanzar la marca de la distribuidora EPP",
+   "cmsg_01Kb2UDiFJqUoV8iVyqarUJWBMmWrGvLcQydyRjc2437XE"
+  ],
+  [
+   "Vender piletas cada día",
+   "cmsg_01Kb2UDiFJqUoV8iVyqarUJWSfbnXvKdSgp9G1NcUDRRVN"
+  ],
+  [
    "Llevar los cuatro negocios en Constructor",
    "cmsg_01Kb2UDiFJqUoV8iVyqarUJWY9yygbZkLX42GznyJZAfUV"
-  ],
-  [
-   "Armar el Vendedor IA para WhatsApp",
-   "cmsg_01Kb2UDiFJqUoV8iVyqarUJWMgqZi7iES5JrBaJAnoJ572"
-  ],
-  [
-   "Pasar lo mejor del ERP al Constructor",
-   "cmsg_01Kb2UDiFJqUoV8iVyqarUJWXCJtkJMKPeGcoyTKbTEw3G"
   ],
   [
    "Convertir el CRM en producto para equipos",
    "cmsg_01Kb2UDiFJqUoV8iVyqarUJW2TQ1NVop34aaJiiFYPgMte"
   ],
   [
-   "Crear app de tour virtual para Inmex",
-   "cmsg_01Kb2UDiFJqUoV8iVyqarUJWDBzp9qugPXY6XLacUeA2jW"
-  ],
-  [
    "Buscar dominio propio",
    "cmsg_01Kb2UDiFJqUoV8iVyqarUJWXrsrktvDkkrLTZWSJyfy1L"
-  ],
-  [
-   "Dejar la app lista para vender (informe diario)",
-   "cmsg_01Kb2UDiFJqUoV8iVyqarUJWVLT3EM5ysRzusf6ty9VUZb"
-  ],
-  [
-   "Armar mapa mental del ecosistema",
-   "cmsg_01Kb2UDiFJqUoV8iVyqarUJW7J9B35WYX4TPHv1s8Mhrs2"
   ]
  ],
  "revision_codigo": {

@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-14T08:20:00-03:00",
+ "actualizado": "2026-12-15T08:20:00-03:00",
  "frase": "NOA Equipa prueba todo; el Constructor es el producto.",
  "hoy": [
   {
@@ -129,7 +129,7 @@
    "nombre": "Piletas",
    "estado": "amarillo",
    "detalle": "Venta diaria por WhatsApp y mail",
-   "ultimo": "2026-12-08",
+   "ultimo": "2026-12-14",
    "hilos": [
     [
      "Vender piletas cada día",
@@ -277,12 +277,22 @@
    "detalle": "Venderlo a otras empresas",
    "link": "https://claude.ai/code/project/chan_01Kb2UDiFJqUoV8iVyqarUJW?thread=cmsg_01Kb2UDiFJqUoV8iVyqarUJW2TQ1NVop34aaJiiFYPgMte",
    "ultimo": "2026-12-08"
+  },
+  {
+   "nombre": "VPN propia con tiempo por anuncios",
+   "detalle": "Análisis y presentación para inversionista",
+   "link": "https://claude.ai/artifact/QkJxwrwduXziQLNUUN3qFa",
+   "ultimo": "2026-12-14"
   }
  ],
  "hilos_abiertos": [
   [
    "Dejar la app lista para vender (informe diario)",
    "cmsg_01Kb2UDiFJqUoV8iVyqarUJWVLT3EM5ysRzusf6ty9VUZb"
+  ],
+  [
+   "Analizar app VPN con tiempo por anuncios",
+   "cmsg_01Kb2UDiFJqUoV8iVyqarUJW22EGfEK1WzHX91s1bzMHE2"
   ],
   [
    "Aprender del post de Instagram y mejorar la skill",

@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-15T08:20:00-03:00",
+ "actualizado": "2026-12-16T08:20:00-03:00",
  "frase": "NOA Equipa prueba todo; el Constructor es el producto.",
  "hoy": [
   {
@@ -16,21 +16,6 @@
    "texto": "Cerrar el prepedido de NOA Equipa con Sebastián",
    "link": "https://claude.ai/artifact/Xi3ih1xG5DVV9rTdpWzYmb",
    "nivel": "rojo"
-  },
-  {
-   "texto": "Piletas: confirmar el precio vigente para mandar los mensajes a los referidos",
-   "link": "https://claude.ai/code/project/chan_01Kb2UDiFJqUoV8iVyqarUJW?thread=cmsg_01Kb2UDiFJqUoV8iVyqarUJWSfbnXvKdSgp9G1NcUDRRVN",
-   "nivel": "amarillo"
-  },
-  {
-   "texto": "Fenix: confirmar si sus precios incluyen IVA",
-   "link": "https://claude.ai/code/project/chan_01Kb2UDiFJqUoV8iVyqarUJW?thread=cmsg_01Kb2UDiFJqUoV8iVyqarUJWBMmWrGvLcQydyRjc2437XE",
-   "nivel": "amarillo"
-  },
-  {
-   "texto": "CRM para equipos: elegir el plan en la tarjeta",
-   "link": "https://claude.ai/code/project/chan_01Kb2UDiFJqUoV8iVyqarUJW?thread=cmsg_01Kb2UDiFJqUoV8iVyqarUJW2TQ1NVop34aaJiiFYPgMte",
-   "nivel": "amarillo"
   },
   {
    "texto": "Pasar el email de Sebastián para invitarlo al Constructor",
@@ -54,8 +39,8 @@
   {
    "nombre": "CRM vendedor",
    "estado": "verde",
-   "detalle": "Versión 0.6: el asistente con conocimiento y habilidades configurables",
-   "ultimo": "2026-12-13",
+   "detalle": "Versión 0.7: campañas de WhatsApp, planillas de Excel y asistente configurable",
+   "ultimo": "2026-12-16",
    "link": "https://crm-vendedor-chi.vercel.app"
   },
   {
@@ -291,44 +276,48 @@
    "cmsg_01Kb2UDiFJqUoV8iVyqarUJWVLT3EM5ysRzusf6ty9VUZb"
   ],
   [
+   "Pasar envío masivo de WhatsApp del ERP al CRM",
+   "cmsg_01Kb2UDiFJqUoV8iVyqarUJWGE9DehWTiHc9y6atBPUeyT"
+  ],
+  [
    "Analizar app VPN con tiempo por anuncios",
    "cmsg_01Kb2UDiFJqUoV8iVyqarUJW22EGfEK1WzHX91s1bzMHE2"
-  ],
-  [
-   "Aprender del post de Instagram y mejorar la skill",
-   "cmsg_01Kb2UDiFJqUoV8iVyqarUJW4bWmsLdsyvExzfX7o2BQqc"
-  ],
-  [
-   "Calcular costo de la IA en los dos WhatsApp",
-   "cmsg_01Kb2UDiFJqUoV8iVyqarUJWVmckWvy1wc6Lp2PcoRzrYb"
-  ],
-  [
-   "Revisión semanal de código 14/12",
-   "cmsg_01Kb2UDiFJqUoV8iVyqarUJW9sLasdo4tbRfXweNvNiSJt"
   ],
   [
    "Armar marketing de NOA Equipa y piletas",
    "cmsg_01Kb2UDiFJqUoV8iVyqarUJWMyEApq7Ww2iSqTvvkMGPGn"
   ],
   [
-   "Revisar el código de todas las apps cada semana",
-   "cmsg_01Kb2UDiFJqUoV8iVyqarUJWUgHT9UvKUXm3eEBb5i2EEK"
+   "Revisión semanal de código 14/12",
+   "cmsg_01Kb2UDiFJqUoV8iVyqarUJW9sLasdo4tbRfXweNvNiSJt"
   ],
   [
-   "Armar mapa mental del ecosistema",
-   "cmsg_01Kb2UDiFJqUoV8iVyqarUJW7J9B35WYX4TPHv1s8Mhrs2"
+   "Calcular costo de la IA en los dos WhatsApp",
+   "cmsg_01Kb2UDiFJqUoV8iVyqarUJWVmckWvy1wc6Lp2PcoRzrYb"
   ],
   [
    "Conectar Centro de mando con un asistente",
    "cmsg_01Kb2UDiFJqUoV8iVyqarUJWMqh3H26XYZ3HikNH4gFM1x"
   ],
   [
-   "Mejorar CRM y Vendedor IA con la CP770",
-   "cmsg_01Kb2UDiFJqUoV8iVyqarUJW7e3exYhDvhQWas4hSowtq1"
-  ],
-  [
    "Armar el Vendedor IA para WhatsApp",
    "cmsg_01Kb2UDiFJqUoV8iVyqarUJWMgqZi7iES5JrBaJAnoJ572"
+  ],
+  [
+   "Aprender del post de Instagram y mejorar la skill",
+   "cmsg_01Kb2UDiFJqUoV8iVyqarUJW4bWmsLdsyvExzfX7o2BQqc"
+  ],
+  [
+   "Armar mapa mental del ecosistema",
+   "cmsg_01Kb2UDiFJqUoV8iVyqarUJW7J9B35WYX4TPHv1s8Mhrs2"
+  ],
+  [
+   "Revisar el código de todas las apps cada semana",
+   "cmsg_01Kb2UDiFJqUoV8iVyqarUJWUgHT9UvKUXm3eEBb5i2EEK"
+  ],
+  [
+   "Mejorar CRM y Vendedor IA con la CP770",
+   "cmsg_01Kb2UDiFJqUoV8iVyqarUJW7e3exYhDvhQWas4hSowtq1"
   ],
   [
    "Arreglar reenvío del CRM",
@@ -341,30 +330,6 @@
   [
    "Manejar pedidos y stock de NOA Equipa",
    "cmsg_01Kb2UDiFJqUoV8iVyqarUJWWCbtixVFSf5STTVZ2q7Cjz"
-  ],
-  [
-   "Lanzar Agro Pulso, service de sembradoras",
-   "cmsg_01Kb2UDiFJqUoV8iVyqarUJWYZmeN9Kh2Rskg48GkgvSSi"
-  ],
-  [
-   "Lanzar la marca de la distribuidora EPP",
-   "cmsg_01Kb2UDiFJqUoV8iVyqarUJWBMmWrGvLcQydyRjc2437XE"
-  ],
-  [
-   "Vender piletas cada día",
-   "cmsg_01Kb2UDiFJqUoV8iVyqarUJWSfbnXvKdSgp9G1NcUDRRVN"
-  ],
-  [
-   "Llevar los cuatro negocios en Constructor",
-   "cmsg_01Kb2UDiFJqUoV8iVyqarUJWY9yygbZkLX42GznyJZAfUV"
-  ],
-  [
-   "Convertir el CRM en producto para equipos",
-   "cmsg_01Kb2UDiFJqUoV8iVyqarUJW2TQ1NVop34aaJiiFYPgMte"
-  ],
-  [
-   "Buscar dominio propio",
-   "cmsg_01Kb2UDiFJqUoV8iVyqarUJWXrsrktvDkkrLTZWSJyfy1L"
   ]
  ],
  "revision_codigo": {

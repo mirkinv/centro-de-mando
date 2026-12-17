@@ -1,10 +1,20 @@
 {
- "actualizado": "2026-12-16T08:20:00-03:00",
+ "actualizado": "2026-12-17T08:20:00-03:00",
  "frase": "NOA Equipa prueba todo; el Constructor es el producto.",
  "hoy": [
   {
    "texto": "Revisión semanal: 6 apps, nada grave, 8 a revisar",
    "link": "https://claude.ai/code/project/chan_01Kb2UDiFJqUoV8iVyqarUJW?thread=cmsg_01Kb2UDiFJqUoV8iVyqarUJW9sLasdo4tbRfXweNvNiSJt",
+   "nivel": "amarillo"
+  },
+  {
+   "texto": "Constructor 1.35: probar Agenda y Presupuestador en el teléfono y confirmar plan y permisos",
+   "link": "https://claude.ai/code/project/chan_01Kb2UDiFJqUoV8iVyqarUJW?thread=cmsg_01Kb2UDiFJqUoV8iVyqarUJWHYMhASEQt6T5JYwJ8kdCEW",
+   "nivel": "amarillo"
+  },
+  {
+   "texto": "Piletas: mirar la página nueva y mandar fotos reales",
+   "link": "https://claude.ai/code/project/chan_01Kb2UDiFJqUoV8iVyqarUJW?thread=cmsg_01Kb2UDiFJqUoV8iVyqarUJWMyEApq7Ww2iSqTvvkMGPGn",
    "nivel": "amarillo"
   },
   {
@@ -21,19 +31,14 @@
    "texto": "Pasar el email de Sebastián para invitarlo al Constructor",
    "link": "https://claude.ai/code/project/chan_01Kb2UDiFJqUoV8iVyqarUJW",
    "nivel": "amarillo"
-  },
-  {
-   "texto": "Centro de mando: decidir si lo actualizo solo cada día (tarjeta)",
-   "link": "https://claude.ai/code/project/chan_01Kb2UDiFJqUoV8iVyqarUJW?thread=cmsg_01Kb2UDiFJqUoV8iVyqarUJWVLT3EM5ysRzusf6ty9VUZb",
-   "nivel": "amarillo"
   }
  ],
  "apps": [
   {
    "nombre": "Control Constructor",
    "estado": "verde",
-   "detalle": "Versión 1.34: el asistente aprende lo de cada empresa y lo general. Revisión y copia al día",
-   "ultimo": "2026-12-13",
+   "detalle": "Versión 1.35: agenda, pendientes generales y presupuestador",
+   "ultimo": "2026-12-16",
    "link": "https://universopiscinas.com.ar/constructor/"
   },
   {
@@ -114,7 +119,7 @@
    "nombre": "Piletas",
    "estado": "amarillo",
    "detalle": "Venta diaria por WhatsApp y mail",
-   "ultimo": "2026-12-14",
+   "ultimo": "2026-12-16",
    "hilos": [
     [
      "Vender piletas cada día",
@@ -276,6 +281,10 @@
    "cmsg_01Kb2UDiFJqUoV8iVyqarUJWVLT3EM5ysRzusf6ty9VUZb"
   ],
   [
+   "Sumar pendientes, agenda y presupuestador a Constructor",
+   "cmsg_01Kb2UDiFJqUoV8iVyqarUJWHYMhASEQt6T5JYwJ8kdCEW"
+  ],
+  [
    "Pasar envío masivo de WhatsApp del ERP al CRM",
    "cmsg_01Kb2UDiFJqUoV8iVyqarUJWGE9DehWTiHc9y6atBPUeyT"
   ],
@@ -326,10 +335,6 @@
   [
    "Pasar lo mejor del ERP al Constructor",
    "cmsg_01Kb2UDiFJqUoV8iVyqarUJWXCJtkJMKPeGcoyTKbTEw3G"
-  ],
-  [
-   "Manejar pedidos y stock de NOA Equipa",
-   "cmsg_01Kb2UDiFJqUoV8iVyqarUJWWCbtixVFSf5STTVZ2q7Cjz"
   ]
  ],
  "revision_codigo": {

@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-17T08:20:00-03:00",
+ "actualizado": "2026-12-18T08:20:00-03:00",
  "frase": "NOA Equipa prueba todo; el Constructor es el producto.",
  "hoy": [
   {
@@ -8,13 +8,13 @@
    "nivel": "amarillo"
   },
   {
-   "texto": "Constructor 1.35: probar Agenda y Presupuestador en el teléfono y confirmar plan y permisos",
-   "link": "https://claude.ai/code/project/chan_01Kb2UDiFJqUoV8iVyqarUJW?thread=cmsg_01Kb2UDiFJqUoV8iVyqarUJWHYMhASEQt6T5JYwJ8kdCEW",
+   "texto": "Paraíso Piletas: cargar la contraseña del panel en Vercel (un paso)",
+   "link": "https://claude.ai/code/project/chan_01Kb2UDiFJqUoV8iVyqarUJW?thread=cmsg_01Kb2UDiFJqUoV8iVyqarUJWMyEApq7Ww2iSqTvvkMGPGn",
    "nivel": "amarillo"
   },
   {
-   "texto": "Piletas: mirar la página nueva y mandar fotos reales",
-   "link": "https://claude.ai/code/project/chan_01Kb2UDiFJqUoV8iVyqarUJW?thread=cmsg_01Kb2UDiFJqUoV8iVyqarUJWMyEApq7Ww2iSqTvvkMGPGn",
+   "texto": "Constructor 1.35: probar Agenda y Presupuestador en el teléfono y confirmar plan y permisos",
+   "link": "https://claude.ai/code/project/chan_01Kb2UDiFJqUoV8iVyqarUJW?thread=cmsg_01Kb2UDiFJqUoV8iVyqarUJWHYMhASEQt6T5JYwJ8kdCEW",
    "nivel": "amarillo"
   },
   {
@@ -114,7 +114,7 @@
    "nombre": "Piletas",
    "estado": "amarillo",
    "detalle": "Venta diaria por WhatsApp y mail",
-   "ultimo": "2026-12-16",
+   "ultimo": "2026-12-18",
    "hilos": [
     [
      "Vender piletas cada día",

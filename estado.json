@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-18T08:20:00-03:00",
+ "actualizado": "2026-12-19T09:40:00-03:00",
  "frase": "NOA Equipa prueba todo; el Constructor es el producto.",
  "hoy": [
   {
@@ -13,7 +13,7 @@
    "nivel": "amarillo"
   },
   {
-   "texto": "Constructor 1.35: probar Agenda y Presupuestador en el teléfono y confirmar plan y permisos",
+   "texto": "Constructor 1.36: probar Agenda, Presupuestador y el clima de cada obra en el teléfono y confirmar plan y permisos",
    "link": "https://claude.ai/code/project/chan_01Kb2UDiFJqUoV8iVyqarUJW?thread=cmsg_01Kb2UDiFJqUoV8iVyqarUJWHYMhASEQt6T5JYwJ8kdCEW",
    "nivel": "amarillo"
   },
@@ -32,8 +32,8 @@
   {
    "nombre": "Control Constructor",
    "estado": "verde",
-   "detalle": "Versión 1.35: agenda, pendientes generales y presupuestador",
-   "ultimo": "2026-12-16",
+   "detalle": "Versión 1.36: clima de cada obra (hoy y 2 días más)",
+   "ultimo": "2026-12-18",
    "link": "https://universopiscinas.com.ar/constructor/"
   },
   {
@@ -280,6 +280,10 @@
    "cmsg_01Kb2UDiFJqUoV8iVyqarUJWHYMhASEQt6T5JYwJ8kdCEW"
   ],
   [
+   "Mostrar el clima de cada obra en Constructor",
+   "cmsg_01Kb2UDiFJqUoV8iVyqarUJWRrvoqMFbqY7GfrBnbCnjQo"
+  ],
+  [
    "Pasar envío masivo de WhatsApp del ERP al CRM",
    "cmsg_01Kb2UDiFJqUoV8iVyqarUJWGE9DehWTiHc9y6atBPUeyT"
   ],
@@ -337,5 +341,31 @@
   "resumen": "Revisión semanal: 6 apps, nada grave, 8 a revisar",
   "nivel": "amarillo",
   "link": "https://claude.ai/code/project/chan_01Kb2UDiFJqUoV8iVyqarUJW?thread=cmsg_01Kb2UDiFJqUoV8iVyqarUJW9sLasdo4tbRfXweNvNiSJt"
+ },
+ "clima": {
+  "lugar": "San Miguel de Tucumán",
+  "dias": [
+   {
+    "fecha": "2026-12-19",
+    "max": 29,
+    "min": 20,
+    "lluvia": 100,
+    "cielo": "Llovizna"
+   },
+   {
+    "fecha": "2026-12-20",
+    "max": 32,
+    "min": 23,
+    "lluvia": 14,
+    "cielo": "Nublado"
+   },
+   {
+    "fecha": "2026-12-21",
+    "max": 35,
+    "min": 24,
+    "lluvia": 21,
+    "cielo": "Nublado"
+   }
+  ]
  }
 }

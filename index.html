@@ -39,6 +39,7 @@ a{color:inherit}a.btn{display:inline-flex;align-items:center;min-height:44px;pad
 </style></head><body><main>
 <header><h1>Centro de mando</h1><div class="sub" id="sub">Cargando…</div></header>
 <section><h2>Hoy espera por vos</h2><div class="card hoy" id="hoy"></div></section>
+<section id="climaS" hidden><h2 id="climaT">Clima</h2><div class="card" id="clima"></div></section>
 <section><h2>Apps</h2><div class="grid" id="apps"></div></section>
 <section><h2>Negocios</h2><div class="grid" id="neg"></div></section>
 <section><h2>Oportunidades e ideas</h2><div class="grid" id="opo"></div></section>
@@ -61,6 +62,7 @@ fetch('estado.json?'+Date.now()).then(r=>r.json()).then(d=>{
  const f=new Date(d.actualizado);
  document.getElementById('sub').textContent=`${d.frase} · Actualizado ${f.toLocaleDateString('es-AR')} ${f.toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'})}`+(dias(d.actualizado.slice(0,10))>1?' · ⚠️ el informe diario no corrió':'');
  document.getElementById('hoy').innerHTML=d.hoy.length?d.hoy.map(x=>`<a href="${e(x.link)}" target="_blank" rel="noopener"><span class="dot ${e(x.nivel)}"></span>${e(x.texto)}</a>`).join(''):'<div class="row">Nada pendiente 🎉</div>';
+ if(d.clima&&d.clima.dias){const c=d.clima;document.getElementById('climaT').textContent='Clima en '+c.lugar;document.getElementById('clima').innerHTML=c.dias.map(x=>{const f=new Date(x.fecha+'T12:00:00');return `<div class="row">${e(f.toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'numeric'}))}: ${e(x.cielo)}, ${e(x.min)}° a ${e(x.max)}° · lluvia ${e(x.lluvia)} %</div>`}).join('');document.getElementById('climaS').hidden=false}
  document.getElementById('apps').innerHTML=d.apps.map(tarjeta).join('');
  document.getElementById('neg').innerHTML=d.negocios.map(tarjeta).join('');
  document.getElementById('opo').innerHTML=(d.oportunidades||[]).map(x=>`<div class="card"><div class="t">${e(x.nombre)}</div><div>${e(x.detalle)}</div>${quieto(x.ultimo)}<a class="btn" href="${e(x.link)}" target="_blank" rel="noopener">Abrir</a></div>`).join('');

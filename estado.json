@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-19T09:40:00-03:00",
+ "actualizado": "2026-12-20T08:20:00-03:00",
  "frase": "NOA Equipa prueba todo; el Constructor es el producto.",
  "hoy": [
   {
@@ -316,14 +316,6 @@
    "cmsg_01Kb2UDiFJqUoV8iVyqarUJW4bWmsLdsyvExzfX7o2BQqc"
   ],
   [
-   "Armar mapa mental del ecosistema",
-   "cmsg_01Kb2UDiFJqUoV8iVyqarUJW7J9B35WYX4TPHv1s8Mhrs2"
-  ],
-  [
-   "Revisar el código de todas las apps cada semana",
-   "cmsg_01Kb2UDiFJqUoV8iVyqarUJWUgHT9UvKUXm3eEBb5i2EEK"
-  ],
-  [
    "Mejorar CRM y Vendedor IA con la CP770",
    "cmsg_01Kb2UDiFJqUoV8iVyqarUJW7e3exYhDvhQWas4hSowtq1"
   ],
@@ -346,25 +338,25 @@
   "lugar": "San Miguel de Tucumán",
   "dias": [
    {
-    "fecha": "2026-12-19",
-    "max": 29,
-    "min": 20,
-    "lluvia": 100,
+    "fecha": "2026-12-20",
+    "max": 31,
+    "min": 21,
+    "lluvia": 39,
     "cielo": "Llovizna"
    },
    {
-    "fecha": "2026-12-20",
-    "max": 32,
+    "fecha": "2026-12-21",
+    "max": 34,
     "min": 23,
-    "lluvia": 14,
-    "cielo": "Nublado"
+    "lluvia": 41,
+    "cielo": "Llovizna"
    },
    {
-    "fecha": "2026-12-21",
-    "max": 35,
-    "min": 24,
-    "lluvia": 21,
-    "cielo": "Nublado"
+    "fecha": "2026-12-22",
+    "max": 34,
+    "min": 23,
+    "lluvia": 9,
+    "cielo": "Niebla"
    }
   ]
  }

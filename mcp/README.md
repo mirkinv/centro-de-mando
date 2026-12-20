@@ -15,7 +15,7 @@ Chat de la página (1.1.0): `api/chat.js` usa Gemini gratis (`gemini-flash-lite-
 
 ## Asistente del Control Constructor (`api/constructor.js`)
 `POST /api/constructor` con `Authorization: Bearer <sesión de Supabase del Constructor>` y `{ empresa, datos, mensajes }`.
-Verifica la sesión y que sea admin del sistema (por ahora solo Victor), y responde con Gemini usando los datos que arma la app. La clave de Gemini es la misma `GEMINI_API_KEY` de este proyecto.
+Desde el 20/12 (Constructor 1.37.0) la app manda también `empresaId`: antes de llamar a Gemini se llama a `usar_asistente(empresaId)` en la base del Constructor con la sesión del usuario (migración 044), que revisa membresía, plan Premium (o prueba) y el tope de preguntas por día de la empresa (`empresas.asistente_tope`, 20 por defecto) y anota la pregunta en `asistente_uso`. El admin del sistema (Victor) no tiene tope. Sin `empresaId` (app vieja) solo responde al admin. Clave de Gemini gratis (decisión de Victor 20/12). La clave de Gemini es la misma `GEMINI_API_KEY` de este proyecto.
 
 ## Conocimiento y habilidades (1.3.0)
 `lib/perfil.js`. Mismo formato en los tres asistentes: `{ tipo: 'saber' | 'habilidad', titulo, cuando, texto, activo }`.

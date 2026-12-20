@@ -8,7 +8,7 @@ Chat de la página (1.1.0): `api/chat.js` usa Gemini gratis (`gemini-flash-lite-
 
 - Se aloja gratis en Vercel (proyecto con carpeta raíz `mcp`). Se vuelve a publicar en cada cambio de main (es gratis y tarda segundos).
 - Lee `estado.json` de main (lo actualiza el informe de las 8:13).
-- Variables en Vercel (privadas): `CLAVE` (obligatoria, 16+ letras), `AGENDA` (JSON `[{"nombre","tel","nota"}]`), `GEMINI_API_KEY` (la necesita el chat) y `GEMINI_MODELO` (opcional). `BLOB_READ_WRITE_TOKEN` lo pone Vercel al conectar el almacenamiento Blob privado.
+- Variables en Vercel (privadas): `CLAVE` (obligatoria, 16+ letras), `AGENDA` (JSON `[{"nombre","tel","nota"}]`), `GEMINI_API_KEY` (la necesita el chat) y `GEMINI_MODELO` (opcional), `GENERAL_EMAILS` (emails del CRM que pueden leer lo general; hoy solo el de Victor). `BLOB_READ_WRITE_TOKEN` lo pone Vercel al conectar el almacenamiento Blob privado.
 - Dirección para Claude: `https://<proyecto>.vercel.app/<CLAVE>/mcp` en claude.ai → Ajustes → Conectores → Agregar conector personalizado.
 - El repo es PÚBLICO: nunca escribir acá teléfonos, precios, proveedores, clientes ni claves. Lo privado va en las variables de Vercel.
 - Protocolo MCP "Streamable HTTP" sin estado y sin dependencias (`api/mcp.js`). Para sumar otra IA, agregar una herramienta como `consultar_gemini`.
@@ -27,5 +27,5 @@ Verifica la sesión y que sea admin del sistema (por ahora solo Victor), y respo
 
 ## General para todos los asistentes (1.4.0)
 - `perfil/general.json` (Blob privado): conocimiento y habilidades que Victor setea para TODOS sus asistentes; cada ítem lleva `para` (`todos`, `centro`, `crm`, `constructor`). Se edita en la página → 💬 → ⚙️ → 🌐 General, o con la herramienta `cambiar_general`. Va primero en las instrucciones y manda sobre lo propio.
-- Centro de mando y Constructor lo leen directo (`generalPara`). El CRM lo pide a `GET /api/general?app=crm` con la sesión del usuario (+ `x-sb-apikey`, su clave pública).
+- Centro de mando y Constructor lo leen directo (`generalPara`). El CRM lo pide a `GET /api/general?app=crm` con la sesión del usuario (+ `x-sb-apikey`, su clave pública). Desde el 20/12 solo pasan los emails de la variable `GENERAL_EMAILS` de Vercel (separados por coma; sin la variable, ningún usuario del CRM lee ni anota). Lo general es solo de Victor.
 - Registro de mejoras `perfil/mejoras.json` (últimas 300): toda alta, cambio, pausa o baja en cualquier asistente. CRM y Constructor lo mandan con `POST /api/general {app, accion:'mejora', cambio, item}` (Constructor: solo admin del sistema). La revisión diaria lo lee con `mejoras_recientes` y propone qué pasar a General.

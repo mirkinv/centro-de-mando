@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-20T08:20:00-03:00",
+ "actualizado": "2026-12-21T08:35:00-03:00",
  "frase": "NOA Equipa prueba todo; el Constructor es el producto.",
  "hoy": [
   {
@@ -8,13 +8,13 @@
    "nivel": "amarillo"
   },
   {
-   "texto": "Paraíso Piletas: cargar la contraseña del panel en Vercel (un paso)",
+   "texto": "Paraíso Piletas: probar el panel de la página (cambiar una foto o un texto)",
    "link": "https://claude.ai/code/project/chan_01Kb2UDiFJqUoV8iVyqarUJW?thread=cmsg_01Kb2UDiFJqUoV8iVyqarUJWMyEApq7Ww2iSqTvvkMGPGn",
    "nivel": "amarillo"
   },
   {
-   "texto": "Constructor 1.36: probar Agenda, Presupuestador y el clima de cada obra en el teléfono y confirmar plan y permisos",
-   "link": "https://claude.ai/code/project/chan_01Kb2UDiFJqUoV8iVyqarUJW?thread=cmsg_01Kb2UDiFJqUoV8iVyqarUJWHYMhASEQt6T5JYwJ8kdCEW",
+   "texto": "Constructor 1.37: probar el asistente 💬 con tope diario, Agenda, Presupuestador y clima de cada obra",
+   "link": "https://claude.ai/code/project/chan_01Kb2UDiFJqUoV8iVyqarUJW?thread=cmsg_01Kb2UDiFJqUoV8iVyqarUJW9sLasdo4tbRfXweNvNiSJt",
    "nivel": "amarillo"
   },
   {
@@ -32,15 +32,15 @@
   {
    "nombre": "Control Constructor",
    "estado": "verde",
-   "detalle": "Versión 1.36: clima de cada obra (hoy y 2 días más)",
-   "ultimo": "2026-12-18",
+   "detalle": "Versión 1.37: asistente con IA en Premium con tope diario",
+   "ultimo": "2026-12-20",
    "link": "https://universopiscinas.com.ar/constructor/"
   },
   {
    "nombre": "CRM vendedor",
    "estado": "verde",
-   "detalle": "Versión 0.7: campañas de WhatsApp, planillas de Excel y asistente configurable",
-   "ultimo": "2026-12-16",
+   "detalle": "Versión 0.7.1: importar sin repetir consultas y mejor Responder con IA",
+   "ultimo": "2026-12-20",
    "link": "https://crm-vendedor-chi.vercel.app"
   },
   {
@@ -300,32 +300,8 @@
    "cmsg_01Kb2UDiFJqUoV8iVyqarUJW9sLasdo4tbRfXweNvNiSJt"
   ],
   [
-   "Calcular costo de la IA en los dos WhatsApp",
-   "cmsg_01Kb2UDiFJqUoV8iVyqarUJWVmckWvy1wc6Lp2PcoRzrYb"
-  ],
-  [
-   "Conectar Centro de mando con un asistente",
-   "cmsg_01Kb2UDiFJqUoV8iVyqarUJWMqh3H26XYZ3HikNH4gFM1x"
-  ],
-  [
-   "Armar el Vendedor IA para WhatsApp",
-   "cmsg_01Kb2UDiFJqUoV8iVyqarUJWMgqZi7iES5JrBaJAnoJ572"
-  ],
-  [
-   "Aprender del post de Instagram y mejorar la skill",
-   "cmsg_01Kb2UDiFJqUoV8iVyqarUJW4bWmsLdsyvExzfX7o2BQqc"
-  ],
-  [
-   "Mejorar CRM y Vendedor IA con la CP770",
-   "cmsg_01Kb2UDiFJqUoV8iVyqarUJW7e3exYhDvhQWas4hSowtq1"
-  ],
-  [
-   "Arreglar reenvío del CRM",
-   "cmsg_01Kb2UDiFJqUoV8iVyqarUJW13VJzPckPxL5UQnYwLi77k"
-  ],
-  [
-   "Pasar lo mejor del ERP al Constructor",
-   "cmsg_01Kb2UDiFJqUoV8iVyqarUJWXCJtkJMKPeGcoyTKbTEw3G"
+   "Revisión semanal de código 21/12",
+   "cmsg_01Kb2UDiFJqUoV8iVyqarUJWCMByFEg1QNN9EGT4q96ncv"
   ]
  ],
  "revision_codigo": {
@@ -338,25 +314,25 @@
   "lugar": "San Miguel de Tucumán",
   "dias": [
    {
-    "fecha": "2026-12-20",
-    "max": 31,
-    "min": 21,
-    "lluvia": 39,
-    "cielo": "Llovizna"
-   },
-   {
     "fecha": "2026-12-21",
-    "max": 34,
-    "min": 23,
-    "lluvia": 41,
-    "cielo": "Llovizna"
+    "max": 36,
+    "min": 24,
+    "lluvia": 28,
+    "cielo": "Nublado"
    },
    {
     "fecha": "2026-12-22",
-    "max": 34,
-    "min": 23,
-    "lluvia": 9,
-    "cielo": "Niebla"
+    "max": 36,
+    "min": 24,
+    "lluvia": 4,
+    "cielo": "Algo nublado"
+   },
+   {
+    "fecha": "2026-12-23",
+    "max": 39,
+    "min": 26,
+    "lluvia": 12,
+    "cielo": "Algo nublado"
    }
   ]
  }

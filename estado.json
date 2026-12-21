@@ -3,8 +3,8 @@
  "frase": "NOA Equipa prueba todo; el Constructor es el producto.",
  "hoy": [
   {
-   "texto": "Revisión semanal: 6 apps, nada grave, 8 a revisar",
-   "link": "https://claude.ai/code/project/chan_01Kb2UDiFJqUoV8iVyqarUJW?thread=cmsg_01Kb2UDiFJqUoV8iVyqarUJW9sLasdo4tbRfXweNvNiSJt",
+   "texto": "Revisión semanal: 6 apps, nada grave, 5 a revisar",
+   "link": "https://claude.ai/code/project/chan_01Kb2UDiFJqUoV8iVyqarUJW?thread=cmsg_01Kb2UDiFJqUoV8iVyqarUJWCMByFEg1QNN9EGT4q96ncv",
    "nivel": "amarillo"
   },
   {
@@ -329,10 +329,10 @@
   ]
  ],
  "revision_codigo": {
-  "fecha": "2026-12-14",
-  "resumen": "Revisión semanal: 6 apps, nada grave, 8 a revisar",
+  "fecha": "2026-12-21",
+  "resumen": "Revisión semanal: 6 apps, nada grave, 5 a revisar",
   "nivel": "amarillo",
-  "link": "https://claude.ai/code/project/chan_01Kb2UDiFJqUoV8iVyqarUJW?thread=cmsg_01Kb2UDiFJqUoV8iVyqarUJW9sLasdo4tbRfXweNvNiSJt"
+  "link": "https://claude.ai/code/project/chan_01Kb2UDiFJqUoV8iVyqarUJW?thread=cmsg_01Kb2UDiFJqUoV8iVyqarUJWCMByFEg1QNN9EGT4q96ncv"
  },
  "clima": {
   "lugar": "San Miguel de Tucumán",

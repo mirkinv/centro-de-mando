@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-21T08:35:00-03:00",
+ "actualizado": "2026-12-22T08:25:00-03:00",
  "frase": "NOA Equipa prueba todo; el Constructor es el producto.",
  "hoy": [
   {
@@ -53,8 +53,8 @@
   {
    "nombre": "ERP Obras",
    "estado": "verde",
-   "detalle": "Copia completa guardada en GitHub; base pausada otra vez",
-   "ultimo": "2026-12-11",
+   "detalle": "2 cambios viejos unidos y publicados; se ven al prender la base (pausada)",
+   "ultimo": "2026-12-21",
    "vence": "2027-02-28",
    "link": "https://supabase.com/dashboard/project/pmopjcfllixkjfjyjtmn"
   }
@@ -268,6 +268,12 @@
    "detalle": "Análisis y presentación para inversionista",
    "link": "https://claude.ai/artifact/QkJxwrwduXziQLNUUN3qFa",
    "ultimo": "2026-12-14"
+  },
+  {
+   "nombre": "Máquina proyectora de fibra y resina (Paraíso Piletas)",
+   "detalle": "Opciones usadas y nuevas para fabricar los cascos; falta consultar a los vendedores",
+   "link": "https://claude.ai/artifact/FjdmDXqA54krc2dguGs2fz",
+   "ultimo": "2026-12-21"
   }
  ],
  "hilos_abiertos": [
@@ -288,10 +294,6 @@
    "cmsg_01Kb2UDiFJqUoV8iVyqarUJWGE9DehWTiHc9y6atBPUeyT"
   ],
   [
-   "Analizar app VPN con tiempo por anuncios",
-   "cmsg_01Kb2UDiFJqUoV8iVyqarUJW22EGfEK1WzHX91s1bzMHE2"
-  ],
-  [
    "Armar marketing de NOA Equipa y piletas",
    "cmsg_01Kb2UDiFJqUoV8iVyqarUJWMyEApq7Ww2iSqTvvkMGPGn"
   ],
@@ -302,6 +304,10 @@
   [
    "Revisión semanal de código 21/12",
    "cmsg_01Kb2UDiFJqUoV8iVyqarUJWCMByFEg1QNN9EGT4q96ncv"
+  ],
+  [
+   "Conseguir proyectora de fibra con resina usada",
+   "cmsg_01Kb2UDiFJqUoV8iVyqarUJWD7k11ENsGbkC5eCPFsdWW7"
   ]
  ],
  "revision_codigo": {
@@ -314,25 +320,25 @@
   "lugar": "San Miguel de Tucumán",
   "dias": [
    {
-    "fecha": "2026-12-21",
-    "max": 36,
-    "min": 24,
-    "lluvia": 28,
-    "cielo": "Nublado"
-   },
-   {
     "fecha": "2026-12-22",
-    "max": 36,
-    "min": 24,
-    "lluvia": 4,
-    "cielo": "Algo nublado"
+    "max": 33,
+    "min": 25,
+    "lluvia": 47,
+    "cielo": "Llovizna"
    },
    {
     "fecha": "2026-12-23",
-    "max": 39,
-    "min": 26,
+    "max": 38,
+    "min": 25,
     "lluvia": 12,
     "cielo": "Algo nublado"
+   },
+   {
+    "fecha": "2026-12-24",
+    "max": 35,
+    "min": 27,
+    "lluvia": 93,
+    "cielo": "Llovizna"
    }
   ]
  }

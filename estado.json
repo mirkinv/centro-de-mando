@@ -1,11 +1,21 @@
 {
- "actualizado": "2026-12-22T08:25:00-03:00",
+ "actualizado": "2026-12-23T08:25:00-03:00",
  "frase": "NOA Equipa prueba todo; el Constructor es el producto.",
  "hoy": [
   {
    "texto": "Revisión semanal: 6 apps, nada grave, 5 a revisar",
    "link": "https://claude.ai/code/project/chan_01Kb2UDiFJqUoV8iVyqarUJW?thread=cmsg_01Kb2UDiFJqUoV8iVyqarUJWCMByFEg1QNN9EGT4q96ncv",
    "nivel": "amarillo"
+  },
+  {
+   "texto": "Preguntarle a Sebastián por 2 pedidos de cotización reenviados",
+   "link": "https://claude.ai/code/project/chan_01Kb2UDiFJqUoV8iVyqarUJW?thread=cmsg_01Kb2UDiFJqUoV8iVyqarUJWQqzfLdUGyi8ALd89MZBSBw",
+   "nivel": "amarillo"
+  },
+  {
+   "texto": "Constructor: confirmar si 2 empresas pagaron el abono (pasan a solo lectura el 28/12 y el 30/12)",
+   "link": "https://claude.ai/code/project/chan_01Kb2UDiFJqUoV8iVyqarUJW?thread=cmsg_01Kb2UDiFJqUoV8iVyqarUJWQqzfLdUGyi8ALd89MZBSBw",
+   "nivel": "rojo"
   },
   {
    "texto": "Paraíso Piletas: probar el panel de la página (cambiar una foto o un texto)",
@@ -32,8 +42,8 @@
   {
    "nombre": "Control Constructor",
    "estado": "verde",
-   "detalle": "Versión 1.37: asistente con IA en Premium con tope diario",
-   "ultimo": "2026-12-20",
+   "detalle": "Versión 1.37; la copia de seguridad se prueba restaurándola todos los domingos",
+   "ultimo": "2026-12-22",
    "link": "https://universopiscinas.com.ar/constructor/"
   },
   {
@@ -274,6 +284,12 @@
    "detalle": "Opciones usadas y nuevas para fabricar los cascos; falta consultar a los vendedores",
    "link": "https://claude.ai/artifact/FjdmDXqA54krc2dguGs2fz",
    "ultimo": "2026-12-21"
+  },
+  {
+   "nombre": "Mejorar apps y negocios cada día",
+   "detalle": "Estado real y plan: a las apps les falta uso más que funciones",
+   "link": "https://claude.ai/artifact/7BB4Ps8fZrK141kvjVLFTK",
+   "ultimo": "2026-12-22"
   }
  ],
  "hilos_abiertos": [
@@ -308,6 +324,10 @@
   [
    "Conseguir proyectora de fibra con resina usada",
    "cmsg_01Kb2UDiFJqUoV8iVyqarUJWD7k11ENsGbkC5eCPFsdWW7"
+  ],
+  [
+   "Mejorar apps y negocios cada día",
+   "cmsg_01Kb2UDiFJqUoV8iVyqarUJWQqzfLdUGyi8ALd89MZBSBw"
   ]
  ],
  "revision_codigo": {
@@ -319,13 +339,6 @@
  "clima": {
   "lugar": "San Miguel de Tucumán",
   "dias": [
-   {
-    "fecha": "2026-12-22",
-    "max": 33,
-    "min": 25,
-    "lluvia": 47,
-    "cielo": "Llovizna"
-   },
    {
     "fecha": "2026-12-23",
     "max": 38,

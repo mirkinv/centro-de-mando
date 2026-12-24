@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-23T08:25:00-03:00",
+ "actualizado": "2026-12-24T08:30:00-03:00",
  "frase": "NOA Equipa prueba todo; el Constructor es el producto.",
  "hoy": [
   {
@@ -18,13 +18,18 @@
    "nivel": "rojo"
   },
   {
+   "texto": "CRM: responder las consultas que figuran sin respuesta en Hoy",
+   "link": "https://crm-vendedor-chi.vercel.app/#/hoy",
+   "nivel": "amarillo"
+  },
+  {
    "texto": "Paraíso Piletas: probar el panel de la página (cambiar una foto o un texto)",
    "link": "https://claude.ai/code/project/chan_01Kb2UDiFJqUoV8iVyqarUJW?thread=cmsg_01Kb2UDiFJqUoV8iVyqarUJWMyEApq7Ww2iSqTvvkMGPGn",
    "nivel": "amarillo"
   },
   {
-   "texto": "Constructor 1.37: probar el asistente 💬 con tope diario, Agenda, Presupuestador y clima de cada obra",
-   "link": "https://claude.ai/code/project/chan_01Kb2UDiFJqUoV8iVyqarUJW?thread=cmsg_01Kb2UDiFJqUoV8iVyqarUJW9sLasdo4tbRfXweNvNiSJt",
+   "texto": "Constructor 1.38: probar el presupuestador con análisis y PDF, y el asistente 💬",
+   "link": "https://claude.ai/code/project/chan_01Kb2UDiFJqUoV8iVyqarUJW?thread=cmsg_01Kb2UDiFJqUoV8iVyqarUJWHYMhASEQt6T5JYwJ8kdCEW",
    "nivel": "amarillo"
   },
   {
@@ -42,15 +47,15 @@
   {
    "nombre": "Control Constructor",
    "estado": "verde",
-   "detalle": "Versión 1.37; la copia de seguridad se prueba restaurándola todos los domingos",
-   "ultimo": "2026-12-22",
+   "detalle": "Versión 1.38: presupuestador con análisis para cotizar, PDF y referencias",
+   "ultimo": "2026-12-24",
    "link": "https://universopiscinas.com.ar/constructor/"
   },
   {
    "nombre": "CRM vendedor",
-   "estado": "verde",
-   "detalle": "Versión 0.7.1: importar sin repetir consultas y mejor Responder con IA",
-   "ultimo": "2026-12-20",
+   "estado": "amarillo",
+   "detalle": "Versión 0.7.1 anda; hay consultas sin responder y seguimientos atrasados",
+   "ultimo": "2026-12-23",
    "link": "https://crm-vendedor-chi.vercel.app"
   },
   {
@@ -290,6 +295,12 @@
    "detalle": "Estado real y plan: a las apps les falta uso más que funciones",
    "link": "https://claude.ai/artifact/7BB4Ps8fZrK141kvjVLFTK",
    "ultimo": "2026-12-22"
+  },
+  {
+   "nombre": "Informe de uso de las apps",
+   "detalle": "Las apps andan; falta uso, sobre todo en ventas",
+   "link": "https://claude.ai/artifact/JSnTxNmFtVhzAtDuM9JQY2",
+   "ultimo": "2026-12-24"
   }
  ],
  "hilos_abiertos": [
@@ -304,10 +315,6 @@
   [
    "Mostrar el clima de cada obra en Constructor",
    "cmsg_01Kb2UDiFJqUoV8iVyqarUJWRrvoqMFbqY7GfrBnbCnjQo"
-  ],
-  [
-   "Pasar envío masivo de WhatsApp del ERP al CRM",
-   "cmsg_01Kb2UDiFJqUoV8iVyqarUJWGE9DehWTiHc9y6atBPUeyT"
   ],
   [
    "Armar marketing de NOA Equipa y piletas",
@@ -328,6 +335,10 @@
   [
    "Mejorar apps y negocios cada día",
    "cmsg_01Kb2UDiFJqUoV8iVyqarUJWQqzfLdUGyi8ALd89MZBSBw"
+  ],
+  [
+   "Vender la Chevrolet Trailblazer negra",
+   "cmsg_01Kb2UDiFJqUoV8iVyqarUJWMn6maSdhMAD6CWhyPE72Tr"
   ]
  ],
  "revision_codigo": {
@@ -339,13 +350,6 @@
  "clima": {
   "lugar": "San Miguel de Tucumán",
   "dias": [
-   {
-    "fecha": "2026-12-23",
-    "max": 38,
-    "min": 25,
-    "lluvia": 12,
-    "cielo": "Algo nublado"
-   },
    {
     "fecha": "2026-12-24",
     "max": 35,

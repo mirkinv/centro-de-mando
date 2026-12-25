@@ -1,11 +1,16 @@
 {
- "actualizado": "2026-12-24T08:30:00-03:00",
+ "actualizado": "2026-12-25T08:30:00-03:00",
  "frase": "NOA Equipa prueba todo; el Constructor es el producto.",
  "hoy": [
   {
    "texto": "Revisión semanal: 6 apps, nada grave, 5 a revisar",
    "link": "https://claude.ai/code/project/chan_01Kb2UDiFJqUoV8iVyqarUJW?thread=cmsg_01Kb2UDiFJqUoV8iVyqarUJWCMByFEg1QNN9EGT4q96ncv",
    "nivel": "amarillo"
+  },
+  {
+   "texto": "Constructor: decidir si borro los informes viejos para que se guarde la copia de la base",
+   "link": "https://claude.ai/code/project/chan_01Kb2UDiFJqUoV8iVyqarUJW?thread=cmsg_01Kb2UDiFJqUoV8iVyqarUJWVLT3EM5ysRzusf6ty9VUZb",
+   "nivel": "rojo"
   },
   {
    "texto": "Preguntarle a Sebastián por 2 pedidos de cotización reenviados",
@@ -46,9 +51,9 @@
  "apps": [
   {
    "nombre": "Control Constructor",
-   "estado": "verde",
-   "detalle": "Versión 1.38: presupuestador con análisis para cotizar, PDF y referencias",
-   "ultimo": "2026-12-24",
+   "estado": "amarillo",
+   "detalle": "Versión 1.38 anda; la copia de la base no se guarda desde el 24/12 por falta de espacio",
+   "ultimo": "2026-12-25",
    "link": "https://universopiscinas.com.ar/constructor/"
   },
   {

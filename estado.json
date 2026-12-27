@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-26T08:20:00-03:00",
+ "actualizado": "2026-12-27T08:45:00-03:00",
  "frase": "NOA Equipa prueba todo; el Constructor es el producto.",
  "hoy": [
   {
@@ -8,7 +8,7 @@
    "nivel": "amarillo"
   },
   {
-   "texto": "Constructor: decidir si borro los informes viejos para que se guarde la copia de la base",
+   "texto": "Constructor: elegir dónde guardar la copia de la base (GitHub no tiene espacio)",
    "link": "https://claude.ai/code/project/chan_01Kb2UDiFJqUoV8iVyqarUJW?thread=cmsg_01Kb2UDiFJqUoV8iVyqarUJWVLT3EM5ysRzusf6ty9VUZb",
    "nivel": "rojo"
   },
@@ -33,7 +33,7 @@
    "nivel": "amarillo"
   },
   {
-   "texto": "Constructor 1.38: probar el presupuestador con análisis y PDF, y el asistente 💬",
+   "texto": "Constructor 1.40: probar la alarma de la Agenda en el teléfono (y el presupuestador de la 1.38)",
    "link": "https://claude.ai/code/project/chan_01Kb2UDiFJqUoV8iVyqarUJW?thread=cmsg_01Kb2UDiFJqUoV8iVyqarUJWHYMhASEQt6T5JYwJ8kdCEW",
    "nivel": "amarillo"
   },
@@ -46,14 +46,19 @@
    "texto": "Pasar el email de Sebastián para invitarlo al Constructor",
    "link": "https://claude.ai/code/project/chan_01Kb2UDiFJqUoV8iVyqarUJW",
    "nivel": "amarillo"
+  },
+  {
+   "texto": "Inmex: grabar un video de la Trailblazer para el ejemplo de la propuesta",
+   "link": "https://claude.ai/code/project/chan_01Kb2UDiFJqUoV8iVyqarUJW?thread=cmsg_01Kb2UDiFJqUoV8iVyqarUJWR77dazYviqXyEUA1cXSDqz",
+   "nivel": "amarillo"
   }
  ],
  "apps": [
   {
    "nombre": "Control Constructor",
    "estado": "amarillo",
-   "detalle": "Versión 1.38 anda; la copia de la base no se guarda desde el 24/12 por falta de espacio",
-   "ultimo": "2026-12-25",
+   "detalle": "Versión 1.40: avisos de la Agenda y mails; la copia de la base no se guarda desde el 24/12",
+   "ultimo": "2026-12-27",
    "link": "https://universopiscinas.com.ar/constructor/"
   },
   {
@@ -66,8 +71,8 @@
   {
    "nombre": "Inmex 360",
    "estado": "amarillo",
-   "detalle": "Versión 0.12 publicada; falta probarla en el g05",
-   "ultimo": "2026-12-04",
+   "detalle": "Versión 0.12 anda; propuesta comercial armada, falta un ejemplo real",
+   "ultimo": "2026-12-26",
    "link": "https://mirkinv.github.io/inmex/"
   },
   {
@@ -340,6 +345,10 @@
   [
    "Vender la Chevrolet Trailblazer negra",
    "cmsg_01Kb2UDiFJqUoV8iVyqarUJWMn6maSdhMAD6CWhyPE72Tr"
+  ],
+  [
+   "Armar propuesta comercial de Inmex",
+   "cmsg_01Kb2UDiFJqUoV8iVyqarUJWR77dazYviqXyEUA1cXSDqz"
   ]
  ],
  "revision_codigo": {

@@ -1,6 +1,6 @@
 // Asistente dentro del Control Constructor (1.33.0).
 // POST /api/constructor  Authorization: Bearer <sesión de Supabase del Constructor>
-//   { empresa, empresaId, datos, mensajes: [{ rol: 'yo'|'asistente', texto }] }  →  { texto, usadas, tope }
+//   { empresa, empresaId, datos, guia, mensajes: [{ rol: 'yo'|'asistente', texto }] }  →  { texto, usadas, tope }
 // - La clave de Gemini queda acá (Vercel), nunca en el teléfono.
 // - Desde el 20/12 (Constructor 1.37.0): responde a empresas Premium (o en prueba) con tope de preguntas por día.
 //   Antes de llamar a Gemini se llama a usar_asistente(empresaId) en la base con la sesión del usuario: revisa
@@ -12,6 +12,7 @@ import { textoPerfilEnviado, generalPara } from '../lib/perfil.js';
 const SB_URL = 'https://tgyleckvjeqpndhhjksq.supabase.co';
 const SB_KEY = 'sb_publishable_UXMhInXTsm9TCI_xgIpbZw_BBF_Krfj'; // clave pública (la misma que usa la app)
 const MAX_DATOS = 60000;
+const MAX_GUIA = 16000; // partes del manual que corresponden a la pregunta (Constructor 1.40.1)
 
 export async function usuarioPermitido(token) {
   if (!token) return { ok: false, error: 'Entrá de nuevo a la app.' };
@@ -46,19 +47,24 @@ export async function permisoEmpresa(token, empresaId) {
   return { ok: false, status: st, error: msg, motivo: j?.motivo };
 }
 
-function instrucciones(empresa, datos, perfil = '') {
+export function instrucciones(empresa, datos, perfil = '', guia = '') {
   const hoy = new Date().toLocaleDateString('es-AR', { timeZone: 'America/Argentina/Buenos_Aires', weekday: 'long', day: 'numeric', month: 'numeric', year: 'numeric' });
   return `Sos el asistente de la app Control Constructor para la empresa "${empresa}". Hoy es ${hoy}.
 Reglas:
 - Empezá cada respuesta con la fecha corta (ej. "11/12 ·").
 - Castellano rioplatense, corto, concreto y ordenado por urgencia. Usá viñetas cortas.
-- Respondé SOLO con los DATOS DE LA EMPRESA de abajo. Si algo no está, decí que no lo tenés cargado; nunca inventes nombres, montos ni fechas.
+- Respondé SOLO con los DATOS DE LA EMPRESA${guia ? ' y la GUÍA DE LA APP' : ''} de abajo; nunca inventes nombres, montos ni fechas.
+- Contestá primero lo que te preguntaron, con los datos concretos (qué, cuánto, cuándo, quién). Buscá en todas las secciones antes de decir que algo no está.
+- Si algo no está, decilo en una línea, mostrá lo más parecido que sí tengas y explicá cómo verlo o cargarlo. No contestes solo "no lo tengo".
+- Si preguntan por los últimos movimientos, listá hasta 10 de "Últimos movimientos cargados" (fecha, qué, importe si está y obra) y avisá si hace varios días que no se carga nada.
 - Si en los datos no hay importes es porque este usuario no ve la plata: no hables de plata.
 - Para que alguien haga algo, armá un link de WhatsApp con el texto cargado: https://wa.me/NUMERO?text=TEXTO (NUMERO = el "whatsapp" de los datos, TEXTO con %20 en lugar de espacios). Nunca digas que lo mandaste vos.
-- No podés cargar, cambiar ni borrar nada en la app: decí en qué pantalla hacerlo (Inicio, Obras, Cargar, Nómina, Más).
+- No podés cargar, cambiar ni borrar nada en la app: decí en qué pantalla hacerlo (Inicio, Obras, Cargar, Nómina, Más).${guia ? `
+- Si preguntan cómo se hace algo, o hay que ir a una pantalla, da los pasos numerados y cortos según la GUÍA DE LA APP, con los nombres exactos de los botones; no inventes botones ni pantallas. Cerrá con un solo link a esa parte del manual, exactamente así: [Ver la guía: TÍTULO](guia:CODIGO), con un código del índice.
+- La guía explica cómo funciona la app; no la uses como datos de la empresa.` : ''}
 - Los montos son en pesos argentinos salvo que diga US$.${perfil}
 
-DATOS DE LA EMPRESA (armados por la app al momento de la pregunta):
+${guia ? `GUÍA DE LA APP (manual):\n${guia}\n\n` : ''}DATOS DE LA EMPRESA (armados por la app al momento de la pregunta):
 ${datos}`;
 }
 
@@ -87,7 +93,7 @@ export default async function handler(req, res) {
     if (!p.ok) return json(p.status || 401, { error: p.error, motivo: p.motivo, usadas: p.usadas, tope: p.tope });
   } catch { return json(502, { error: 'No pude verificar tu usuario. Probá de nuevo.' }); }
   try {
-    const texto = await llamarGemini(instrucciones(String(c.empresa || 'tu empresa').slice(0, 120), String(c.datos || '(sin datos)').slice(0, MAX_DATOS), (await generalPara('constructor')) + textoPerfilEnviado(c.perfil)), contents);
+    const texto = await llamarGemini(instrucciones(String(c.empresa || 'tu empresa').slice(0, 120), String(c.datos || '(sin datos)').slice(0, MAX_DATOS), (await generalPara('constructor')) + textoPerfilEnviado(c.perfil), String(c.guia || '').slice(0, MAX_GUIA)), contents);
     return json(200, { texto: texto || 'No me salió una respuesta, probá preguntar de otra forma.', usadas: p.usadas ?? null, tope: p.tope ?? null });
   } catch (e) { return json(502, { error: e.message }); }
 }

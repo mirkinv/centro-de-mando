@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-28T08:30:00-03:00",
+ "actualizado": "2026-12-28T09:50:00-03:00",
  "frase": "NOA Equipa prueba todo; el Constructor es el producto.",
  "hoy": [
   {
@@ -75,6 +75,28 @@
   }
  ],
  "negocios": [
+  {
+   "nombre": "AW Montajes",
+   "estado": "amarillo",
+   "detalle": "Tornería y servicios industriales: sitio web y Facebook armados (dirección provisoria hasta tener awmontajes.com.ar), clientes mineros en el CRM",
+   "ultimo": "2026-12-28",
+   "hilos": [
+    [
+     "Promocionar AW Montajes en web y Facebook",
+     "cmsg_01Kb2UDiFJqUoV8iVyqarUJWQYjRChK2TZTMaFKjcKs1X7"
+    ],
+    [
+     "Conseguir clientes mineros para AW",
+     "cmsg_01Kb2UDiFJqUoV8iVyqarUJWSCEkLiYL5fCYMRhFdk6zDn"
+    ]
+   ],
+   "accesos": [
+    [
+     "Sitio web (provisorio)",
+     "https://arctic-mintcream-flamingo-79.hostingersite.com/"
+    ]
+   ]
+  },
   {
    "nombre": "NOA Equipa",
    "estado": "amarillo",

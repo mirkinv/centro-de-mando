@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-28T09:50:00-03:00",
+ "actualizado": "2026-12-29T08:25:00-03:00",
  "frase": "NOA Equipa prueba todo; el Constructor es el producto.",
  "hoy": [
   {
@@ -23,7 +23,7 @@
    "nivel": "amarillo"
   },
   {
-   "texto": "Constructor 1.41.2: probar la asistencia nueva y contestar si hace falta cargar todas las obras juntas",
+   "texto": "Constructor 1.42: probar remitos y la asistencia nueva; contestar si hace falta cargar todas las obras juntas",
    "link": "https://claude.ai/code/project/chan_01Kb2UDiFJqUoV8iVyqarUJW?thread=cmsg_01Kb2UDiFJqUoV8iVyqarUJWHYMhASEQt6T5JYwJ8kdCEW",
    "nivel": "amarillo"
   },
@@ -41,20 +41,35 @@
    "texto": "Inmex: grabar un video de la Trailblazer para el ejemplo de la propuesta",
    "link": "https://claude.ai/code/project/chan_01Kb2UDiFJqUoV8iVyqarUJW?thread=cmsg_01Kb2UDiFJqUoV8iVyqarUJWR77dazYviqXyEUA1cXSDqz",
    "nivel": "amarillo"
+  },
+  {
+   "texto": "Remitos: subir el logo de AW al membrete (iniciar sesión en la compu o desde el teléfono)",
+   "link": "https://claude.ai/code/project/chan_01Kb2UDiFJqUoV8iVyqarUJW?thread=cmsg_01Kb2UDiFJqUoV8iVyqarUJW5iagD3TmqhQkBsx9DCZqkU",
+   "nivel": "amarillo"
+  },
+  {
+   "texto": "AW Montajes: elegir el logo para el sitio",
+   "link": "https://claude.ai/code/project/chan_01Kb2UDiFJqUoV8iVyqarUJW?thread=cmsg_01Kb2UDiFJqUoV8iVyqarUJWQYjRChK2TZTMaFKjcKs1X7",
+   "nivel": "amarillo"
+  },
+  {
+   "texto": "CRM: decidir si se publica el botón \"Ver contactos\" en cada producto",
+   "link": "https://claude.ai/code/project/chan_01Kb2UDiFJqUoV8iVyqarUJW?thread=cmsg_01Kb2UDiFJqUoV8iVyqarUJWSCEkLiYL5fCYMRhFdk6zDn",
+   "nivel": "amarillo"
   }
  ],
  "apps": [
   {
    "nombre": "Control Constructor",
    "estado": "verde",
-   "detalle": "Versión 1.41.2: panel de Informes y asistencia más rápida; copia de la base guardada",
+   "detalle": "Versión 1.42.1: remitos con membrete y PDF; fotos que no se pierden si falta memoria",
    "ultimo": "2026-12-28",
    "link": "https://universopiscinas.com.ar/constructor/"
   },
   {
    "nombre": "CRM vendedor",
    "estado": "amarillo",
-   "detalle": "Versión 0.7.2 anda; sumó clientes mineros de AW; hay consultas sin responder",
+   "detalle": "Versión 0.8.0: Hoy con unas 10 tareas por día y cierre de consultas viejas",
    "ultimo": "2026-12-28",
    "link": "https://crm-vendedor-chi.vercel.app"
   },
@@ -335,6 +350,14 @@
    "cmsg_01Kb2UDiFJqUoV8iVyqarUJWQvDrncqQRKfAmmnu8qquYg"
   ],
   [
+   "Hacer remitos en PDF con membrete",
+   "cmsg_01Kb2UDiFJqUoV8iVyqarUJW5iagD3TmqhQkBsx9DCZqkU"
+  ],
+  [
+   "Clientes mineros para AW, cada lunes",
+   "cmsg_01Kb2UDiFJqUoV8iVyqarUJWJatwUWMc6Fga6xqAKQwxU3"
+  ],
+  [
    "Sumar pendientes, agenda y presupuestador a Constructor",
    "cmsg_01Kb2UDiFJqUoV8iVyqarUJWHYMhASEQt6T5JYwJ8kdCEW"
   ],
@@ -381,14 +404,6 @@
   [
    "Armar marketing de NOA Equipa y piletas",
    "cmsg_01Kb2UDiFJqUoV8iVyqarUJWMyEApq7Ww2iSqTvvkMGPGn"
-  ],
-  [
-   "Conseguir proyectora de fibra con resina usada",
-   "cmsg_01Kb2UDiFJqUoV8iVyqarUJWD7k11ENsGbkC5eCPFsdWW7"
-  ],
-  [
-   "Revisión semanal de código 21/12",
-   "cmsg_01Kb2UDiFJqUoV8iVyqarUJWCMByFEg1QNN9EGT4q96ncv"
   ]
  ],
  "revision_codigo": {
@@ -401,11 +416,25 @@
   "lugar": "San Miguel de Tucumán",
   "dias": [
    {
-    "fecha": "2026-12-24",
-    "max": 35,
-    "min": 27,
-    "lluvia": 93,
-    "cielo": "Llovizna"
+    "fecha": "2026-12-29",
+    "max": 31,
+    "min": 20,
+    "lluvia": 16,
+    "cielo": "nublado"
+   },
+   {
+    "fecha": "2026-12-30",
+    "max": 30,
+    "min": 21,
+    "lluvia": 92,
+    "cielo": "tormenta"
+   },
+   {
+    "fecha": "2026-12-31",
+    "max": 25,
+    "min": 19,
+    "lluvia": 88,
+    "cielo": "chaparrones"
    }
   ]
  }

@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-29T08:25:00-03:00",
+ "actualizado": "2026-12-30T08:20:00-03:00",
  "frase": "NOA Equipa prueba todo; el Constructor es el producto.",
  "hoy": [
   {
@@ -69,8 +69,8 @@
   {
    "nombre": "CRM vendedor",
    "estado": "amarillo",
-   "detalle": "Versión 0.8.0: Hoy con unas 10 tareas por día y cierre de consultas viejas",
-   "ultimo": "2026-12-28",
+   "detalle": "Versión 0.8.0: Hoy con unas 10 tareas por día; Paraíso Piletas ya cargado",
+   "ultimo": "2026-12-29",
    "link": "https://crm-vendedor-chi.vercel.app"
   },
   {
@@ -165,8 +165,8 @@
   {
    "nombre": "Piletas",
    "estado": "amarillo",
-   "detalle": "Venta diaria por WhatsApp y mail",
-   "ultimo": "2026-12-18",
+   "detalle": "Paraíso Piletas: modelos cargados en el CRM; venta diaria por WhatsApp y mail",
+   "ultimo": "2026-12-29",
    "hilos": [
     [
      "Vender piletas cada día",

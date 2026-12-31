@@ -1,11 +1,16 @@
 {
- "actualizado": "2026-12-30T08:20:00-03:00",
+ "actualizado": "2026-12-31T08:25:00-03:00",
  "frase": "NOA Equipa prueba todo; el Constructor es el producto.",
  "hoy": [
   {
    "texto": "Revisión semanal: 6 apps, nada grave, 8 a revisar",
    "link": "https://claude.ai/code/project/chan_01Kb2UDiFJqUoV8iVyqarUJW?thread=cmsg_01Kb2UDiFJqUoV8iVyqarUJWQvDrncqQRKfAmmnu8qquYg",
    "nivel": "amarillo"
+  },
+  {
+   "texto": "Usuario nuevo: elegir qué arreglos hacer primero (montos con punto, sumar empleados, botones que tapan)",
+   "link": "https://claude.ai/code/project/chan_01Kb2UDiFJqUoV8iVyqarUJW?thread=cmsg_01Kb2UDiFJqUoV8iVyqarUJWLBqPGQEV6LRW5yMbvDiia4",
+   "nivel": "rojo"
   },
   {
    "texto": "Preguntarle a Sebastián por 2 pedidos de cotización reenviados",
@@ -38,7 +43,7 @@
    "nivel": "rojo"
   },
   {
-   "texto": "Inmex: grabar un video de la Trailblazer para el ejemplo de la propuesta",
+   "texto": "Inmex: filmar una vuelta a cualquier auto o máquina para el ejemplo de la propuesta",
    "link": "https://claude.ai/code/project/chan_01Kb2UDiFJqUoV8iVyqarUJW?thread=cmsg_01Kb2UDiFJqUoV8iVyqarUJWR77dazYviqXyEUA1cXSDqz",
    "nivel": "amarillo"
   },
@@ -62,8 +67,8 @@
   {
    "nombre": "Control Constructor",
    "estado": "verde",
-   "detalle": "Versión 1.42.1: remitos con membrete y PDF; fotos que no se pierden si falta memoria",
-   "ultimo": "2026-12-28",
+   "detalle": "Versión 1.42.2: entra más rápido con poca señal y botones más grandes; remitos con PDF",
+   "ultimo": "2026-12-30",
    "link": "https://universopiscinas.com.ar/constructor/"
   },
   {
@@ -346,6 +351,10 @@
    "cmsg_01Kb2UDiFJqUoV8iVyqarUJWVLT3EM5ysRzusf6ty9VUZb"
   ],
   [
+   "Usuario nuevo prueba el Constructor",
+   "cmsg_01Kb2UDiFJqUoV8iVyqarUJWLBqPGQEV6LRW5yMbvDiia4"
+  ],
+  [
    "Revisión semanal de código 28/12",
    "cmsg_01Kb2UDiFJqUoV8iVyqarUJWQvDrncqQRKfAmmnu8qquYg"
   ],
@@ -398,12 +407,8 @@
    "cmsg_01Kb2UDiFJqUoV8iVyqarUJWHDuExHNSNZek7Q3HLuiqPF"
   ],
   [
-   "Vender la Chevrolet Trailblazer negra",
-   "cmsg_01Kb2UDiFJqUoV8iVyqarUJWMn6maSdhMAD6CWhyPE72Tr"
-  ],
-  [
-   "Armar marketing de NOA Equipa y piletas",
-   "cmsg_01Kb2UDiFJqUoV8iVyqarUJWMyEApq7Ww2iSqTvvkMGPGn"
+   "Alquilar 3 generadores para iluminación",
+   "cmsg_01Kb2UDiFJqUoV8iVyqarUJWTUnnFruqnq32pQiVVS6eks"
   ]
  ],
  "revision_codigo": {

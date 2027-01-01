@@ -1,11 +1,11 @@
 {
- "actualizado": "2026-12-31T08:25:00-03:00",
+ "actualizado": "2027-01-01T08:25:00-03:00",
  "frase": "NOA Equipa prueba todo; el Constructor es el producto.",
  "hoy": [
   {
-   "texto": "Usuario nuevo: elegir qué arreglos hacer primero (montos con punto, sumar empleados, botones que tapan)",
+   "texto": "Constructor 1.43: probar en el teléfono que los importes se vean con puntos y comas",
    "link": "https://claude.ai/code/project/chan_01Kb2UDiFJqUoV8iVyqarUJW?thread=cmsg_01Kb2UDiFJqUoV8iVyqarUJWLBqPGQEV6LRW5yMbvDiia4",
-   "nivel": "rojo"
+   "nivel": "amarillo"
   },
   {
    "texto": "Preguntarle a Sebastián por 2 pedidos de cotización reenviados",
@@ -43,13 +43,8 @@
    "nivel": "amarillo"
   },
   {
-   "texto": "Remitos: subir el logo de AW al membrete (iniciar sesión en la compu o desde el teléfono)",
+   "texto": "Remitos: subir el logo nuevo de AW al membrete desde el teléfono",
    "link": "https://claude.ai/code/project/chan_01Kb2UDiFJqUoV8iVyqarUJW?thread=cmsg_01Kb2UDiFJqUoV8iVyqarUJW5iagD3TmqhQkBsx9DCZqkU",
-   "nivel": "amarillo"
-  },
-  {
-   "texto": "AW Montajes: elegir el logo para el sitio",
-   "link": "https://claude.ai/code/project/chan_01Kb2UDiFJqUoV8iVyqarUJW?thread=cmsg_01Kb2UDiFJqUoV8iVyqarUJWQYjRChK2TZTMaFKjcKs1X7",
    "nivel": "amarillo"
   },
   {
@@ -62,15 +57,15 @@
   {
    "nombre": "Control Constructor",
    "estado": "verde",
-   "detalle": "Versión 1.42.2: entra más rápido con poca señal y botones más grandes; remitos con PDF",
-   "ultimo": "2026-12-30",
+   "detalle": "Versión 1.43.0: importes claros y primer día más fácil; arreglos de la revisión semanal",
+   "ultimo": "2026-12-31",
    "link": "https://universopiscinas.com.ar/constructor/"
   },
   {
    "nombre": "CRM vendedor",
    "estado": "amarillo",
-   "detalle": "Versión 0.8.0: Hoy con unas 10 tareas por día; Paraíso Piletas ya cargado",
-   "ultimo": "2026-12-29",
+   "detalle": "Versión 0.8.1: Reenvío entra entero en celulares angostos; Hoy con unas 10 tareas",
+   "ultimo": "2026-12-31",
    "link": "https://crm-vendedor-chi.vercel.app"
   },
   {
@@ -93,8 +88,8 @@
   {
    "nombre": "AW Montajes",
    "estado": "amarillo",
-   "detalle": "Tornería y servicios industriales: sitio web y Facebook armados (dirección provisoria hasta tener awmontajes.com.ar), clientes mineros en el CRM",
-   "ultimo": "2026-12-28",
+   "detalle": "Tornería y servicios industriales: logo definitivo elegido, sitio y Facebook armados, clientes mineros en el CRM",
+   "ultimo": "2026-12-31",
    "hilos": [
     [
      "Promocionar AW Montajes en web y Facebook",

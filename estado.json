@@ -1,5 +1,5 @@
 {
- "actualizado": "2027-01-01T08:25:00-03:00",
+ "actualizado": "2027-01-02T08:25:00-03:00",
  "frase": "NOA Equipa prueba todo; el Constructor es el producto.",
  "hoy": [
   {
@@ -57,15 +57,15 @@
   {
    "nombre": "Control Constructor",
    "estado": "verde",
-   "detalle": "Versión 1.43.0: importes claros y primer día más fácil; arreglos de la revisión semanal",
-   "ultimo": "2026-12-31",
+   "detalle": "Versión 1.43.1: abre más rápido; ajuste de seguridad en la base",
+   "ultimo": "2027-01-02",
    "link": "https://universopiscinas.com.ar/constructor/"
   },
   {
    "nombre": "CRM vendedor",
    "estado": "amarillo",
-   "detalle": "Versión 0.8.1: Reenvío entra entero en celulares angostos; Hoy con unas 10 tareas",
-   "ultimo": "2026-12-31",
+   "detalle": "Versión 0.8.1; se sumaron contactos de minería y una campaña de AW Montajes",
+   "ultimo": "2027-01-02",
    "link": "https://crm-vendedor-chi.vercel.app"
   },
   {
@@ -89,7 +89,7 @@
    "nombre": "AW Montajes",
    "estado": "amarillo",
    "detalle": "Tornería y servicios industriales: logo definitivo elegido, sitio y Facebook armados, clientes mineros en el CRM",
-   "ultimo": "2026-12-31",
+   "ultimo": "2027-01-02",
    "hilos": [
     [
      "Promocionar AW Montajes en web y Facebook",
